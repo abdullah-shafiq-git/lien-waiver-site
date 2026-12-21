@@ -1,0 +1,980 @@
+{
+ "meta": {
+  "edition": "evergreen",
+  "generator": "make_states.py",
+  "note": "Document-formatting data only; not legal advice. Verify statutory text against the current code."
+ },
+ "forms": {
+  "conditional-progress": {
+   "name": "Conditional Waiver and Release on Progress Payment",
+   "short": "Conditional Progress",
+   "conditional": true,
+   "final": false
+  },
+  "unconditional-progress": {
+   "name": "Unconditional Waiver and Release on Progress Payment",
+   "short": "Unconditional Progress",
+   "conditional": false,
+   "final": false
+  },
+  "conditional-final": {
+   "name": "Conditional Waiver and Release on Final Payment",
+   "short": "Conditional Final",
+   "conditional": true,
+   "final": true
+  },
+  "unconditional-final": {
+   "name": "Unconditional Waiver and Release on Final Payment",
+   "short": "Unconditional Final",
+   "conditional": false,
+   "final": true
+  }
+ },
+ "order": [
+  "conditional-progress",
+  "unconditional-progress",
+  "conditional-final",
+  "unconditional-final"
+ ],
+ "families": {
+  "ca": {
+   "conditional-progress": [
+    "Upon receipt by the undersigned of a check from {{check_maker}} in the sum of {{amount}} payable to {{claimant}}, and when the check has been properly endorsed and has been paid by the bank on which it is drawn, this document becomes effective to release any {{release_scope}} that the undersigned has on the job of {{owner}} located at {{project_address}}{{county_clause}}, to the following extent.",
+    "This release covers a progress payment for labor, services, equipment, or material furnished to {{customer}} through {{through_date}} only, and does not cover any retention withheld, any items furnished after that date, or any extras or disputed claims identified under Exceptions below.",
+    "Before any recipient of this document relies on it, the recipient should verify evidence of payment to the undersigned."
+   ],
+   "unconditional-progress": [
+    "The undersigned has been paid and has received a progress payment in the sum of {{amount}} for labor, services, equipment, or material furnished to {{customer}} on the job of {{owner}} located at {{project_address}}{{county_clause}}, and does hereby release any {{release_scope}} that the undersigned has on the above-referenced job to the following extent.",
+    "This release covers a progress payment for all labor, services, equipment, or material furnished to {{customer}} through {{through_date}} only, and does not cover any retention withheld, any items furnished after that date, or any extras or disputed claims identified under Exceptions below."
+   ],
+   "conditional-final": [
+    "Upon receipt by the undersigned of a check from {{check_maker}} in the sum of {{amount}} payable to {{claimant}}, and when the check has been properly endorsed and has been paid by the bank on which it is drawn, this document becomes effective to release any {{release_scope}} that the undersigned has on the job of {{owner}} located at {{project_address}}{{county_clause}}.",
+    "This release covers the final payment to the undersigned for all labor, services, equipment, or material furnished to {{customer}} on the job, except for disputed claims for additional work identified under Exceptions below.",
+    "The undersigned warrants that it has already paid, or will use the funds received from this final payment to promptly pay in full, all of its laborers, subcontractors, materialmen, and suppliers for all work, materials, or equipment that are the subject of this waiver and release."
+   ],
+   "unconditional-final": [
+    "The undersigned has been paid in full for all labor, services, equipment, or material furnished to {{customer}} on the job of {{owner}} located at {{project_address}}{{county_clause}}, and does hereby waive and release any {{release_scope}} that the undersigned has on the job, except for disputed claims for additional work identified under Exceptions below.",
+    "The undersigned warrants that it has already paid, or will use the funds received from this final payment to promptly pay in full, all of its laborers, subcontractors, materialmen, and suppliers for all work, materials, or equipment that are the subject of this waiver and release."
+   ]
+  },
+  "fl": {
+   "conditional-progress": [
+    "The undersigned lienor, in consideration of the sum of {{amount}}, hereby waives and releases its lien and right to claim a lien for labor, services, or materials furnished through {{through_date}} to {{customer}} on the job of {{owner}} to the following described property: {{project_address}}{{county_clause}}.",
+    "This waiver and release is effective only upon the lienor's actual receipt of {{amount}} in collected funds, evidenced by payment of the instrument issued by {{check_maker}}.",
+    "This waiver and release does not cover any retention or any labor, services, or materials furnished after the date specified, or any item identified under Exceptions below."
+   ],
+   "unconditional-progress": [
+    "The undersigned lienor, in consideration of the sum of {{amount}}, which the lienor acknowledges it has received, hereby waives and releases its lien and right to claim a lien for labor, services, or materials furnished through {{through_date}} to {{customer}} on the job of {{owner}} to the following described property: {{project_address}}{{county_clause}}.",
+    "This waiver and release does not cover any retention or any labor, services, or materials furnished after the date specified, or any item identified under Exceptions below."
+   ],
+   "conditional-final": [
+    "The undersigned lienor, in consideration of the final payment in the amount of {{amount}}, hereby waives and releases its lien and right to claim a lien for labor, services, or materials furnished to {{customer}} on the job of {{owner}} to the following described property: {{project_address}}{{county_clause}}.",
+    "This waiver and release is effective only upon the lienor's actual receipt of {{amount}} in collected funds, evidenced by payment of the instrument issued by {{check_maker}}.",
+    "The undersigned warrants that it has either paid in full or will use the funds received from this final payment to promptly pay in full all of its laborers, subcontractors, materialmen, and suppliers for all work, materials, or equipment that are the subject of this waiver and release, except for any item identified under Exceptions below."
+   ],
+   "unconditional-final": [
+    "The undersigned lienor, in consideration of the final payment in the amount of {{amount}}, which the lienor acknowledges it has received, hereby waives and releases its lien and right to claim a lien for labor, services, or materials furnished to {{customer}} on the job of {{owner}} to the following described property: {{project_address}}{{county_clause}}.",
+    "The undersigned warrants that it has either paid in full or will use the funds received from this final payment to promptly pay in full all of its laborers, subcontractors, materialmen, and suppliers for all work, materials, or equipment that are the subject of this waiver and release, except for any item identified under Exceptions below."
+   ]
+  },
+  "gen": {
+   "conditional-progress": [
+    "The undersigned, {{claimant}}, in consideration of the sum of {{amount}}, waives and releases all {{release_scope}} for labor, services, equipment, or materials furnished to {{customer}} on {{project}} located at {{project_address}}{{county_clause}}, owned by {{owner}}, through {{through_date}}.",
+    "This waiver and release is conditioned upon, and effective only on, the undersigned's actual receipt of {{amount}} in collected funds from {{check_maker}}. Until then the undersigned's lien and bond rights remain in full force.",
+    "This waiver does not cover retention, items furnished after the through date, or any item identified under Exceptions below."
+   ],
+   "unconditional-progress": [
+    "The undersigned, {{claimant}}, acknowledges receipt of the sum of {{amount}} and, in consideration of that payment, waives and releases all {{release_scope}} for labor, services, equipment, or materials furnished to {{customer}} on {{project}} located at {{project_address}}{{county_clause}}, owned by {{owner}}, through {{through_date}}.",
+    "This waiver does not cover retention, items furnished after the through date, or any item identified under Exceptions below."
+   ],
+   "conditional-final": [
+    "The undersigned, {{claimant}}, in consideration of the final payment of {{amount}}, waives and releases all {{release_scope}} for all labor, services, equipment, or materials furnished to {{customer}} on {{project}} located at {{project_address}}{{county_clause}}, owned by {{owner}}.",
+    "This waiver and release is conditioned upon, and effective only on, the undersigned's actual receipt of {{amount}} in collected funds from {{check_maker}}. Until then the undersigned's lien and bond rights remain in full force.",
+    "This waiver does not cover any disputed claim identified under Exceptions below."
+   ],
+   "unconditional-final": [
+    "The undersigned, {{claimant}}, acknowledges receipt of the final payment of {{amount}} and, in consideration of that payment, waives and releases all {{release_scope}} for all labor, services, equipment, or materials furnished to {{customer}} on {{project}} located at {{project_address}}{{county_clause}}, owned by {{owner}}.",
+    "This waiver does not cover any disputed claim identified under Exceptions below."
+   ]
+  }
+ },
+ "form_faq": {
+  "conditional-progress": [
+   [
+    "Does a conditional progress waiver in {s} release my lien rights before I am paid?",
+    "No. It takes effect only when the stated payment is received and cleared. Until then your {s} lien and bond rights stay in place for the amounts covered, under {c}."
+   ],
+   [
+    "What should I put as the through date on a {s} progress waiver?",
+    "Use the last date your billing covers, matching your pay application. Work, materials and retention after that date stay outside the release."
+   ]
+  ],
+  "unconditional-progress": [
+   [
+    "When is it safe to sign an unconditional progress waiver in {s}?",
+    "Only after the funds have cleared your bank or you hold a confirmed receipt. It is effective as soon as you sign, so a later bounced check will not undo it."
+   ],
+   [
+    "Does an unconditional progress waiver release retention in {s}?",
+    "Not if retention is listed as an exception. Enter the retained amount and description in the Exceptions field so the release states that it is excluded."
+   ]
+  ],
+  "conditional-final": [
+   [
+    "Can I use a conditional final waiver to get my last check in {s}?",
+    "Yes, that is its purpose. Send it with your final invoice so the payer can release funds while your rights end only once the stated payment clears."
+   ],
+   [
+    "What disputed claims should I list on a {s} final waiver?",
+    "List every change order, backcharge or extra you are still contesting, with a dollar figure. Anything you leave out risks being treated as released."
+   ]
+  ],
+  "unconditional-final": [
+   [
+    "Is an unconditional final waiver in {s} reversible?",
+    "Generally no. Once signed, your lien rights for the job are released, so sign only after final payment, including retention, has actually cleared."
+   ],
+   [
+    "Who asks for an unconditional final waiver in {s}?",
+    "Owners, lenders, title companies and general contractors usually require it as a closeout document before releasing retention or issuing a final certificate."
+   ]
+  ]
+ },
+ "form_mistakes": {
+  "conditional-progress": [
+   "Naming the wrong check maker, so the payer cannot match the waiver to the payment that triggers it.",
+   "Releasing past the date you were actually paid through, which can waive unpaid work."
+  ],
+  "unconditional-progress": [
+   "Signing before the funds have cleared; the release is effective immediately and cannot be withdrawn.",
+   "Forgetting to list retention as an exception, so the waiver appears to release it."
+  ],
+  "conditional-final": [
+   "Omitting disputed change orders from the exceptions, which can extinguish claims you still intend to pursue.",
+   "Sending it without the final invoice or payment reference, which delays the payer's release of funds."
+  ],
+  "unconditional-final": [
+   "Signing before final retention is paid; a final unconditional release ends your lien rights for the whole job.",
+   "Warranting that subcontractors and suppliers are paid when they are not, which creates exposure beyond the lien."
+  ]
+ },
+ "states": {
+  "arizona": {
+   "name": "Arizona",
+   "abbr": "AZ",
+   "citation": "A.R.S. § 33-1008",
+   "family": "ca",
+   "release_scope": "mechanic's lien, any right arising from a payment bond that complies with a state or federal statute, any common law payment bond right, any claim for payment, and any rights under any similar ordinance, rule, or statute related to claims or payment rights for persons in the undersigned's position",
+   "statutory_forms": "A.R.S. § 33-1008 sets out four statutory forms, conditional and unconditional for progress and final payments, and makes a written lien consent unenforceable unless it substantially follows one of them.",
+   "notary_rule": "Arizona does not require notarization; the waiver must be signed by the claimant or its authorized agent.",
+   "witness_rule": "No witness or corporate seal is required.",
+   "mapping_note": "Arizona's four statutory forms map one-to-one to the four waiver types on this site.",
+   "warning": "Arizona waivers are unenforceable unless they substantially follow the forms in A.R.S. § 33-1008 and are signed by the claimant or an authorized agent. A conditional release also requires evidence of payment.",
+   "alert": {
+    "level": "info",
+    "title": "Arizona statutory form",
+    "text": "Match the form to your payment status. A conditional waiver only takes effect with evidence of payment; an unconditional waiver releases rights as soon as you sign. No notary is needed."
+   },
+   "notary_block": null,
+   "witness_block": false,
+   "seal_block": false,
+   "notice_large": false,
+   "overview": "Arizona is a statutory-form state: lien waivers given in exchange for payment must substantially track the forms in A.R.S. § 33-1008. Contract clauses that try to waive other people's lien rights in advance are void, which is why subcontractors are asked for form-compliant waivers at every pay application.",
+   "mistakes": [
+    "Handing the owner a custom 'all rights waived' letter; non-conforming language is often rejected at closing and holds up your draw.",
+    "Setting a through date later than the work you actually billed, which can release items you have not been paid for.",
+    "Skipping the evidence of payment on a conditional release; Arizona ties a conditional waiver's effect to proof the claimant was paid."
+   ],
+   "faq_pool": [
+    [
+     "Does Arizona require a notary on lien waivers?",
+     "No. A.R.S. § 33-1008 requires the waiver to follow substantially the statutory form and be signed by the claimant or an authorized agent. It does not call for notarization."
+    ],
+    [
+     "Can a contract waive my Arizona lien rights in advance?",
+     "Generally no. An owner or contractor cannot waive or impair other people's claims by contract terms, and a written consent is unenforceable unless given on a statutory waiver and release."
+    ],
+    [
+     "When does a conditional waiver take effect in Arizona?",
+     "A conditional release is effective only where there is evidence of payment to the claimant. Keep proof the check cleared, such as a bank record or deposit confirmation, with your job file."
+    ],
+    [
+     "How do I keep retention out of an Arizona progress waiver?",
+     "List the unpaid retention in the Exceptions field with its dollar amount. A progress waiver should cover only the stated payment and work through the stated date."
+    ]
+   ],
+   "forms": {
+    "conditional-progress": {
+     "title": "Conditional Waiver and Release on Progress Payment",
+     "statute_ref": "A.R.S. § 33-1008",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES THE CLAIMANT'S LIEN, STOP PAYMENT NOTICE, AND PAYMENT BOND RIGHTS EFFECTIVE ON RECEIPT OF PAYMENT. A PERSON SHOULD NOT RELY ON THIS DOCUMENT UNLESS SATISFIED THAT THE CLAIMANT HAS RECEIVED PAYMENT."
+    },
+    "unconditional-progress": {
+     "title": "Unconditional Waiver and Release on Progress Payment",
+     "statute_ref": "A.R.S. § 33-1008",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES RIGHTS UNCONDITIONALLY AND STATES THAT YOU HAVE BEEN PAID FOR GIVING UP THOSE RIGHTS. THIS DOCUMENT IS ENFORCEABLE AGAINST YOU IF YOU SIGN IT, EVEN IF YOU HAVE NOT BEEN PAID. IF YOU HAVE NOT BEEN PAID, USE A CONDITIONAL RELEASE FORM."
+    },
+    "conditional-final": {
+     "title": "Conditional Waiver and Release on Final Payment",
+     "statute_ref": "A.R.S. § 33-1008",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES THE CLAIMANT'S LIEN, STOP PAYMENT NOTICE, AND PAYMENT BOND RIGHTS EFFECTIVE ON RECEIPT OF PAYMENT. A PERSON SHOULD NOT RELY ON THIS DOCUMENT UNLESS SATISFIED THAT THE CLAIMANT HAS RECEIVED PAYMENT."
+    },
+    "unconditional-final": {
+     "title": "Unconditional Waiver and Release on Final Payment",
+     "statute_ref": "A.R.S. § 33-1008",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES RIGHTS UNCONDITIONALLY AND STATES THAT YOU HAVE BEEN PAID FOR GIVING UP THOSE RIGHTS. THIS DOCUMENT IS ENFORCEABLE AGAINST YOU IF YOU SIGN IT, EVEN IF YOU HAVE NOT BEEN PAID. IF YOU HAVE NOT BEEN PAID, USE A CONDITIONAL RELEASE FORM."
+    }
+   },
+   "slug": "arizona"
+  },
+  "california": {
+   "name": "California",
+   "abbr": "CA",
+   "citation": "Cal. Civ. Code §§ 8132–8138",
+   "family": "ca",
+   "release_scope": "mechanic's lien, stop payment notice, or payment bond right",
+   "statutory_forms": "Cal. Civ. Code §§ 8132, 8134, 8136 and 8138 contain the four mandatory forms, one for each combination of conditional or unconditional and progress or final, and a waiver is unenforceable unless it substantially follows the matching form.",
+   "notary_rule": "California does not require notarization of lien waivers.",
+   "witness_rule": "No witness or corporate seal is required, but the unconditional forms must carry the bold statutory notice.",
+   "mapping_note": "California publishes exactly four forms, so each page here matches one Civil Code section.",
+   "warning": "California waivers are unenforceable unless they substantially follow the statutory form for the payment type, and the unconditional forms must display the statutory notice in conspicuous type.",
+   "alert": {
+    "level": "info",
+    "title": "California statutory forms",
+    "text": "Each waiver type matches one Civil Code section (§§ 8132, 8134, 8136, 8138). Do not sign an unconditional form until funds have cleared; it is enforceable even if you have not been paid."
+   },
+   "notary_block": null,
+   "witness_block": false,
+   "seal_block": false,
+   "notice_large": false,
+   "overview": "California is the strictest statutory-form state for most subcontractors: four forms, four Civil Code sections, and a bold notice on the unconditional versions. Owners, lenders and general contractors routinely refuse payment without them.",
+   "mistakes": [
+    "Signing an unconditional release before the check clears; California enforces it even if the check bounces.",
+    "Using a customer's own waiver template with broader wording than the statutory form; the broader terms may not be enforceable, but the dispute will delay your payment.",
+    "Forgetting to list disputed extras in Exceptions, which can leave approved change orders looking released."
+   ],
+   "faq_pool": [
+    [
+     "Does California require notarization of lien waivers?",
+     "No. The four statutory forms in the Civil Code are signed by the claimant or its authorized agent and do not include a notary block."
+    ],
+    [
+     "What happens if I sign an unconditional waiver and am not paid?",
+     "The statutory notice warns the document is enforceable against you once signed, even if you have not been paid. Use a conditional form until funds clear."
+    ],
+    [
+     "Which Civil Code section covers which form?",
+     "Section 8132 is the conditional progress form, 8134 the unconditional progress form, 8136 the conditional final form, and 8138 the unconditional final form."
+    ],
+    [
+     "Can a customer require a different California waiver form?",
+     "A waiver is unenforceable unless it substantially follows the statutory form, so customers generally cannot require broader language. Push back and send the statutory form."
+    ]
+   ],
+   "forms": {
+    "conditional-progress": {
+     "title": "Conditional Waiver and Release on Progress Payment",
+     "statute_ref": "Cal. Civ. Code § 8132",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES THE CLAIMANT'S LIEN, STOP PAYMENT NOTICE, AND PAYMENT BOND RIGHTS EFFECTIVE ON RECEIPT OF PAYMENT. A PERSON SHOULD NOT RELY ON THIS DOCUMENT UNLESS SATISFIED THAT THE CLAIMANT HAS RECEIVED PAYMENT."
+    },
+    "unconditional-progress": {
+     "title": "Unconditional Waiver and Release on Progress Payment",
+     "statute_ref": "Cal. Civ. Code § 8134",
+     "notice": "NOTICE TO CLAIMANT: THIS DOCUMENT WAIVES AND RELEASES LIEN, STOP PAYMENT NOTICE, AND PAYMENT BOND RIGHTS UNCONDITIONALLY AND STATES THAT YOU HAVE BEEN PAID FOR GIVING UP THOSE RIGHTS. THIS DOCUMENT IS ENFORCEABLE AGAINST YOU IF YOU SIGN IT, EVEN IF YOU HAVE NOT BEEN PAID. IF YOU HAVE NOT BEEN PAID, USE A CONDITIONAL WAIVER AND RELEASE FORM."
+    },
+    "conditional-final": {
+     "title": "Conditional Waiver and Release on Final Payment",
+     "statute_ref": "Cal. Civ. Code § 8136",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES THE CLAIMANT'S LIEN, STOP PAYMENT NOTICE, AND PAYMENT BOND RIGHTS EFFECTIVE ON RECEIPT OF PAYMENT. A PERSON SHOULD NOT RELY ON THIS DOCUMENT UNLESS SATISFIED THAT THE CLAIMANT HAS RECEIVED PAYMENT."
+    },
+    "unconditional-final": {
+     "title": "Unconditional Waiver and Release on Final Payment",
+     "statute_ref": "Cal. Civ. Code § 8138",
+     "notice": "NOTICE TO CLAIMANT: THIS DOCUMENT WAIVES AND RELEASES LIEN, STOP PAYMENT NOTICE, AND PAYMENT BOND RIGHTS UNCONDITIONALLY AND STATES THAT YOU HAVE BEEN PAID FOR GIVING UP THOSE RIGHTS. THIS DOCUMENT IS ENFORCEABLE AGAINST YOU IF YOU SIGN IT, EVEN IF YOU HAVE NOT BEEN PAID. IF YOU HAVE NOT BEEN PAID, USE A CONDITIONAL WAIVER AND RELEASE FORM."
+    }
+   },
+   "slug": "california"
+  },
+  "florida": {
+   "name": "Florida",
+   "abbr": "FL",
+   "citation": "Fla. Stat. § 713.20",
+   "family": "fl",
+   "release_scope": "construction lien and bond rights",
+   "statutory_forms": "Fla. Stat. § 713.20 provides one statutory form for progress payments, in subsection (4), and one for final payments, in subsection (5), each usable if it is substantially in the statutory form.",
+   "notary_rule": "Florida's statutory forms are signed by the lienor and do not include a notary block.",
+   "witness_rule": "No witness or corporate seal is required.",
+   "mapping_note": "Florida's statute has just two forms, progress and final. The conditional pages add payment-effective wording to the statutory structure; verify it with your customer.",
+   "warning": "Florida's statutory forms are the safe harbor. A waiver that is not substantially similar to them can still be enforced according to its own terms, so do not sign broader language than the statutory template.",
+   "alert": {
+    "level": "info",
+    "title": "Florida statutory template",
+    "text": "Fla. Stat. § 713.20 supplies progress and final waiver templates, and a party generally may not require a different form. Be careful: a non-conforming waiver you do sign can be enforced by its own terms."
+   },
+   "notary_block": null,
+   "witness_block": false,
+   "seal_block": false,
+   "notice_large": false,
+   "overview": "Florida publishes two templates, a waiver and release of lien upon progress payment and one upon final payment, in § 713.20. The statute discourages demanding any other form, but a custom waiver that someone does sign can still bind them.",
+   "mistakes": [
+    "Signing a customer's longer, non-statutory waiver; Florida can enforce it by its own terms.",
+    "Writing a through date that is later than your last invoice, which pushes the release past work you have not been paid for.",
+    "Using the final-payment template while retention is still owed; the progress template expressly leaves retention uncovered."
+   ],
+   "faq_pool": [
+    [
+     "Do I have to use Florida's statutory lien waiver form?",
+     "The statute offers progress and final templates and says a person may not require a different form. A non-conforming waiver that is signed anyway can be enforced by its own terms."
+    ],
+    [
+     "Does a Florida lien waiver need a notary or witness?",
+     "No. The statutory forms in § 713.20 are signed and dated by the lienor, with no notary or witness block."
+    ],
+    [
+     "Does the Florida progress waiver release retention?",
+     "The statutory progress form states that it does not cover retention or labor, services, or materials furnished after the date specified. List retention in Exceptions for clarity."
+    ],
+    [
+     "What does the Florida final waiver warrant?",
+     "The final form includes a statement that the lienor has paid, or will use the final funds to pay, its laborers, subcontractors and suppliers. Sign it only when you can stand behind that."
+    ]
+   ],
+   "forms": {
+    "conditional-progress": {
+     "title": "Waiver and Release of Lien Upon Progress Payment (Conditional)",
+     "statute_ref": "Fla. Stat. § 713.20(4)",
+     "notice": null
+    },
+    "unconditional-progress": {
+     "title": "Waiver and Release of Lien Upon Progress Payment",
+     "statute_ref": "Fla. Stat. § 713.20(4)",
+     "notice": null
+    },
+    "conditional-final": {
+     "title": "Waiver and Release of Lien Upon Final Payment (Conditional)",
+     "statute_ref": "Fla. Stat. § 713.20(5)",
+     "notice": null
+    },
+    "unconditional-final": {
+     "title": "Waiver and Release of Lien Upon Final Payment",
+     "statute_ref": "Fla. Stat. § 713.20(5)",
+     "notice": null
+    }
+   },
+   "slug": "florida"
+  },
+  "georgia": {
+   "name": "Georgia",
+   "abbr": "GA",
+   "citation": "O.C.G.A. § 44-14-366",
+   "family": "fl",
+   "release_scope": "construction lien and bond rights",
+   "statutory_forms": "O.C.G.A. § 44-14-366 prescribes an interim waiver and release upon payment, a waiver and release upon final payment, an unconditional waiver and release upon final payment, and the affidavit of nonpayment that can suspend a waiver.",
+   "notary_rule": "Georgia's statutory form is executed in the presence of a witness, and a notary public may sign in the witness block.",
+   "witness_rule": "The form includes a witness line and a (SEAL) mark beside the claimant's signature; a notary can be used in lieu of a corporate seal.",
+   "mapping_note": "Georgia's interim waiver is effective on actual receipt of payment or 90 days after execution, so the conditional and unconditional progress pages here share the interim structure.",
+   "warning": "Georgia waivers must carry the statutory notice on the face of the form. An interim waiver is effective on actual receipt of funds, a written acknowledgment of payment in full, or 90 days after execution unless an Affidavit of Nonpayment is filed first.",
+   "alert": {
+    "level": "warn",
+    "title": "Georgia: 90-day Affidavit of Nonpayment rule",
+    "text": "Under O.C.G.A. § 44-14-366 (as amended by SB 315, effective January 1, 2021), your waiver takes effect on actual receipt of funds, a written acknowledgment of payment in full, or 90 days after the date you sign it. If you have not been paid, you must file an Affidavit of Nonpayment in the county where the property is located before those 90 days run out. Georgia forms are formatted with a witness line, a notary line and a (SEAL) mark beside the signature; a notary may be used in lieu of a corporate seal."
+   },
+   "notary_block": null,
+   "witness_block": true,
+   "seal_block": true,
+   "notice_large": false,
+   "overview": "Georgia has some of the country's most unusual waiver rules: a mandatory notice, a witness and seal format, and a 90-day window in which an unpaid claimant must file an Affidavit of Nonpayment or lose the protection of the unpaid-waiver rule. The 2021 amendments also confined statutory waivers to lien and bond rights.",
+   "mistakes": [
+    "Failing to calendar the 90-day Affidavit of Nonpayment deadline after signing an interim waiver for a check that never arrives.",
+    "Omitting the statutory notice from the face of the form; the statute says that omission makes the form unenforceable as a waiver and release.",
+    "Leaving the witness line blank, or signing without the (SEAL) mark, because the form looks like it needs only one signature."
+   ],
+   "faq_pool": [
+    [
+     "What is Georgia's 90-day Affidavit of Nonpayment?",
+     "If you signed a waiver but were not paid, you file this affidavit in the county where the property sits within 90 days of signing. It stops the waiver from becoming effective without payment."
+    ],
+    [
+     "Does a Georgia lien waiver need a witness and seal?",
+     "The statutory form is set up with a witness line and a (SEAL) beside the claimant's signature. A notary public may be used in lieu of a corporate seal."
+    ],
+    [
+     "Does a Georgia waiver give up more than lien rights?",
+     "No. Since SB 315 took effect in 2021, statutory waivers are limited to lien and labor or material bond rights and do not impair other remedies such as a breach of contract claim."
+    ],
+    [
+     "When should I use the Georgia unconditional final waiver?",
+     "Only once final payment has actually cleared. The statute includes an unconditional waiver and release upon final payment for that moment; before then, use the conditional final version."
+    ]
+   ],
+   "forms": {
+    "conditional-progress": {
+     "title": "Interim Waiver and Release Upon Payment (Conditional)",
+     "statute_ref": "O.C.G.A. § 44-14-366",
+     "notice": "THIS DOCUMENT WAIVES AND RELEASES LIEN AND BOND RIGHTS REGARDING THE SAID PROPERTY TO THE EXTENT (AND ONLY TO THE EXTENT) SET FORTH ABOVE. THIS WAIVER IS EFFECTIVE UPON ACTUAL RECEIPT OF PAYMENT AND, EVEN IF YOU HAVE NOT ACTUALLY RECEIVED SUCH PAYMENT, 90 DAYS AFTER THE DATE STATED ABOVE UNLESS YOU FILE AN AFFIDAVIT OF NONPAYMENT BEFORE THE 90-DAY PERIOD EXPIRES. THE FAILURE TO INCLUDE THIS NOTICE LANGUAGE ON THE FACE OF THE FORM SHALL RENDER THE FORM UNENFORCEABLE AND INVALID AS A WAIVER AND RELEASE UNDER O.C.G.A. § 44-14-366."
+    },
+    "unconditional-progress": {
+     "title": "Interim Waiver and Release Upon Payment (Unconditional)",
+     "statute_ref": "O.C.G.A. § 44-14-366",
+     "notice": "THIS DOCUMENT WAIVES AND RELEASES LIEN AND BOND RIGHTS REGARDING THE SAID PROPERTY TO THE EXTENT (AND ONLY TO THE EXTENT) SET FORTH ABOVE. THIS WAIVER IS EFFECTIVE UPON ACTUAL RECEIPT OF PAYMENT AND, EVEN IF YOU HAVE NOT ACTUALLY RECEIVED SUCH PAYMENT, 90 DAYS AFTER THE DATE STATED ABOVE UNLESS YOU FILE AN AFFIDAVIT OF NONPAYMENT BEFORE THE 90-DAY PERIOD EXPIRES. THE FAILURE TO INCLUDE THIS NOTICE LANGUAGE ON THE FACE OF THE FORM SHALL RENDER THE FORM UNENFORCEABLE AND INVALID AS A WAIVER AND RELEASE UNDER O.C.G.A. § 44-14-366."
+    },
+    "conditional-final": {
+     "title": "Waiver and Release Upon Final Payment (Conditional)",
+     "statute_ref": "O.C.G.A. § 44-14-366",
+     "notice": "THIS DOCUMENT WAIVES AND RELEASES LIEN AND BOND RIGHTS REGARDING THE SAID PROPERTY TO THE EXTENT (AND ONLY TO THE EXTENT) SET FORTH ABOVE. THIS WAIVER IS EFFECTIVE UPON ACTUAL RECEIPT OF PAYMENT AND, EVEN IF YOU HAVE NOT ACTUALLY RECEIVED SUCH PAYMENT, 90 DAYS AFTER THE DATE STATED ABOVE UNLESS YOU FILE AN AFFIDAVIT OF NONPAYMENT BEFORE THE 90-DAY PERIOD EXPIRES. THE FAILURE TO INCLUDE THIS NOTICE LANGUAGE ON THE FACE OF THE FORM SHALL RENDER THE FORM UNENFORCEABLE AND INVALID AS A WAIVER AND RELEASE UNDER O.C.G.A. § 44-14-366."
+    },
+    "unconditional-final": {
+     "title": "Unconditional Waiver and Release Upon Final Payment",
+     "statute_ref": "O.C.G.A. § 44-14-366",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES RIGHTS UNCONDITIONALLY AND STATES THAT YOU HAVE BEEN PAID FOR GIVING UP THOSE RIGHTS. THIS DOCUMENT IS ENFORCEABLE AGAINST YOU IF YOU SIGN IT, EVEN IF YOU HAVE NOT BEEN PAID. IF YOU HAVE NOT BEEN PAID, USE A CONDITIONAL WAIVER AND RELEASE FORM."
+    }
+   },
+   "slug": "georgia"
+  },
+  "massachusetts": {
+   "name": "Massachusetts",
+   "abbr": "MA",
+   "citation": "M.G.L. c. 254, § 32",
+   "family": "gen",
+   "release_scope": "construction lien and bond rights",
+   "statutory_forms": "M.G.L. c. 254, § 32 declares advance lien waivers void and prescribes a statutory Partial Waiver and Subordination of Lien that contractors give for progress payments; other waivers are not form-regulated but must clearly express the intent to waive.",
+   "notary_rule": "Massachusetts does not require notarization of lien waivers.",
+   "witness_rule": "No witness or seal is required.",
+   "mapping_note": "Massachusetts has one statutory form, the partial waiver and subordination of lien. The other waiver types here follow general waiver drafting and should state the intent to waive plainly.",
+   "warning": "Massachusetts voids covenants that waive or subordinate lien rights in advance. Only the statutory partial waiver and subordination form is prescribed; every other waiver must clearly state the intent to release.",
+   "alert": {
+    "level": "info",
+    "title": "Massachusetts: limited statutory form",
+    "text": "Chapter 254, § 32 prescribes a form only for the contractor's partial waiver and subordination of lien. Advance waivers are void. For other situations this tool formats a clear, general-purpose release; have counsel confirm it for large jobs."
+   },
+   "notary_block": null,
+   "witness_block": false,
+   "seal_block": false,
+   "notice_large": false,
+   "overview": "Massachusetts regulates waivers less by form and more by timing: waivers given in advance of payment are void, and the statute supplies a partial waiver and subordination template for progress payments. Everything else depends on clear drafting.",
+   "mistakes": [
+    "Signing a waiver before the payment it describes is made; Massachusetts treats advance waivers as void, but the dispute still stalls your draw.",
+    "Using vague language such as 'all claims released' without naming the property, amount and period.",
+    "Mixing up a partial waiver with a final release, which can give up retention you intended to keep."
+   ],
+   "faq_pool": [
+    [
+     "Does Massachusetts require a statutory lien waiver form?",
+     "Only for a partial waiver and subordination of lien that contractors give for progress payments. Other waivers are not form-regulated but must clearly express the intent to waive."
+    ],
+    [
+     "Does a Massachusetts lien waiver need to be notarized?",
+     "No. Chapter 254, § 32 does not require notarization of lien waivers."
+    ],
+    [
+     "Are advance lien waivers valid in Massachusetts?",
+     "No. Section 32 declares covenants that waive or subordinate lien rights in advance void and unenforceable as against public policy, with a short list of exceptions."
+    ],
+    [
+     "What does the statutory partial waiver cover?",
+     "It is built around a stated payment against a specific application for payment. Read the statute for its exact scope and keep your pay application number on the form."
+    ]
+   ],
+   "forms": {
+    "conditional-progress": {
+     "title": "Conditional Partial Waiver of Lien on Progress Payment",
+     "statute_ref": "M.G.L. c. 254, § 32",
+     "notice": null
+    },
+    "unconditional-progress": {
+     "title": "Unconditional Partial Waiver of Lien on Progress Payment",
+     "statute_ref": "M.G.L. c. 254, § 32",
+     "notice": null
+    },
+    "conditional-final": {
+     "title": "Conditional Final Waiver of Lien on Final Payment",
+     "statute_ref": "M.G.L. c. 254, § 32",
+     "notice": null
+    },
+    "unconditional-final": {
+     "title": "Unconditional Final Waiver of Lien on Final Payment",
+     "statute_ref": "M.G.L. c. 254, § 32",
+     "notice": null
+    }
+   },
+   "slug": "massachusetts"
+  },
+  "michigan": {
+   "name": "Michigan",
+   "abbr": "MI",
+   "citation": "MCL § 570.1115",
+   "family": "gen",
+   "release_scope": "construction lien and bond rights",
+   "statutory_forms": "MCL § 570.1115(9) lists four forms, partial and full waivers each conditional or unconditional, which must be used in substantially the statutory format; subsection (1) bars requiring a waiver in advance of work performed.",
+   "notary_rule": "Michigan's statutory forms do not include a notary block; adding extra formalities can raise questions about substantial compliance.",
+   "witness_rule": "No witness or seal is required.",
+   "mapping_note": "Michigan's four statutory forms are the partial and full, conditional and unconditional waivers of lien, which line up with the four types here.",
+   "warning": "Michigan waivers should be used in substantially the statutory format, and the forms carry a warning not to sign blank or incomplete forms. A waiver cannot be required in advance of work performed.",
+   "alert": {
+    "level": "info",
+    "title": "Michigan statutory forms",
+    "text": "MCL § 570.1115(9) provides four waiver forms. Do not sign blank or incomplete forms, and do not add a notary block; the statutory forms do not use one. A claimant paid in full must provide a full unconditional waiver."
+   },
+   "notary_block": null,
+   "witness_block": false,
+   "seal_block": false,
+   "notice_large": false,
+   "overview": "Michigan's Construction Lien Act lists four statutory waiver forms and prohibits requiring a waiver before work is performed. Waivers are routinely exchanged alongside the sworn statement, which is a separate document with its own rules.",
+   "mistakes": [
+    "Signing a blank or partly completed form that someone else will fill in later.",
+    "Treating the sworn statement as a substitute for the waiver; they are separate documents.",
+    "Using a full waiver for what is only a partial payment, which can release unbilled work."
+   ],
+   "faq_pool": [
+    [
+     "How many statutory lien waiver forms does Michigan have?",
+     "Four: partial unconditional, partial conditional, full unconditional and full conditional, set out in MCL § 570.1115(9) and required in substantially that format."
+    ],
+    [
+     "Can a Michigan contract require an advance lien waiver?",
+     "No. MCL § 570.1115(1) prohibits requiring, as part of a contract for an improvement, that the right to a construction lien be waived in advance of work performed."
+    ],
+    [
+     "When must I give a full unconditional waiver in Michigan?",
+     "A lien claimant who receives full payment for the contract must provide the owner, lessee or designee with a full unconditional waiver of lien."
+    ],
+    [
+     "Should I notarize a Michigan lien waiver?",
+     "The statutory forms do not use a notary block, so there is no need to notarize, and adding one is unnecessary formality that can invite questions about substantial compliance."
+    ]
+   ],
+   "forms": {
+    "conditional-progress": {
+     "title": "Partial Conditional Waiver of Lien",
+     "statute_ref": "MCL § 570.1115(9)",
+     "notice": "DO NOT SIGN BLANK OR INCOMPLETE FORMS. Complete every blank before signing."
+    },
+    "unconditional-progress": {
+     "title": "Partial Unconditional Waiver of Lien",
+     "statute_ref": "MCL § 570.1115(9)",
+     "notice": "DO NOT SIGN BLANK OR INCOMPLETE FORMS. Complete every blank before signing."
+    },
+    "conditional-final": {
+     "title": "Full Conditional Waiver of Lien",
+     "statute_ref": "MCL § 570.1115(9)",
+     "notice": "DO NOT SIGN BLANK OR INCOMPLETE FORMS. Complete every blank before signing."
+    },
+    "unconditional-final": {
+     "title": "Full Unconditional Waiver of Lien",
+     "statute_ref": "MCL § 570.1115(9)",
+     "notice": "DO NOT SIGN BLANK OR INCOMPLETE FORMS. Complete every blank before signing."
+    }
+   },
+   "slug": "michigan"
+  },
+  "mississippi": {
+   "name": "Mississippi",
+   "abbr": "MS",
+   "citation": "Miss. Code § 85-7-419",
+   "family": "fl",
+   "release_scope": "construction lien and bond rights",
+   "statutory_forms": "Miss. Code § 85-7-419 governs waivers, and § 85-7-433 sets out the Interim Waiver and Release Upon Payment, the Waiver and Release Upon Final Payment, and the Affidavit of Nonpayment.",
+   "notary_rule": "Mississippi's statutory forms include a notary block, and the final-payment form is set up with two notary sections.",
+   "witness_rule": "No separate witness line is used; the notary block provides the formal execution.",
+   "mapping_note": "Mississippi publishes an interim and a final form. The conditional and unconditional pages here use the same statutory structure with payment-effective wording where applicable.",
+   "warning": "Mississippi waivers must carry the statutory notice on the face of the form, are executed before a notary, and become effective after the notice period unless an Affidavit of Nonpayment or claim of lien is filed.",
+   "alert": {
+    "level": "warn",
+    "title": "Mississippi: notary block added automatically",
+    "text": "The statutory form includes notarization, so a Notary Public acknowledgment block is appended to the printable waiver (two blocks on the final-payment form). Mississippi also uses an Affidavit of Nonpayment window of 60 days after the waiver date."
+   },
+   "notary_block": "auto",
+   "witness_block": false,
+   "seal_block": false,
+   "notice_large": false,
+   "double_notary_final": true,
+   "overview": "Mississippi pairs a mandatory notice with notarized statutory forms and a 60-day window for filing an Affidavit of Nonpayment. A party that willfully fails to pay after obtaining a waiver can face enhanced liability under the lien statutes.",
+   "mistakes": [
+    "Sending the final waiver with only one notary block when the statutory form has two sections to be notarized.",
+    "Missing the 60-day deadline to file an Affidavit of Nonpayment after signing a waiver for a payment that never arrived.",
+    "Dropping the statutory notice from the face of the form, which the statute says makes the form unenforceable."
+   ],
+   "faq_pool": [
+    [
+     "Do Mississippi lien waivers have to be notarized?",
+     "The statutory forms in § 85-7-433 include a notary block, and the final waiver is set up with two notary sections. This tool appends the notary block automatically."
+    ],
+    [
+     "What is the 60-day rule on Mississippi waivers?",
+     "The statutory notice says a waiver can become effective 60 days after its date even without payment unless the claimant files an Affidavit of Nonpayment or a claim of lien before the period expires."
+    ],
+    [
+     "Which Mississippi statute covers lien waivers?",
+     "Section 85-7-419 governs waivers and releases, and § 85-7-433 contains the interim, final and affidavit of nonpayment forms."
+    ],
+    [
+     "What if I am not paid after signing a Mississippi waiver?",
+     "File the statutory Affidavit of Nonpayment and send a copy to the owner within the notice period. Section 85-7-407 also provides remedies when payment is willfully withheld after a waiver."
+    ]
+   ],
+   "forms": {
+    "conditional-progress": {
+     "title": "Interim Waiver and Release Upon Payment (Conditional)",
+     "statute_ref": "Miss. Code § 85-7-419; § 85-7-433",
+     "notice": "THIS DOCUMENT WAIVES AND RELEASES LIEN AND BOND RIGHTS REGARDING THE SAID PROPERTY TO THE EXTENT (AND ONLY TO THE EXTENT) SET FORTH ABOVE. THIS WAIVER IS EFFECTIVE UPON ACTUAL RECEIPT OF PAYMENT AND, EVEN IF YOU HAVE NOT ACTUALLY RECEIVED SUCH PAYMENT, 60 DAYS AFTER THE DATE STATED ABOVE UNLESS YOU FILE AN AFFIDAVIT OF NONPAYMENT OR A CLAIM OF LIEN BEFORE THE 60-DAY PERIOD EXPIRES. THE FAILURE TO INCLUDE THIS NOTICE LANGUAGE ON THE FACE OF THE FORM SHALL RENDER THE FORM UNENFORCEABLE AND INVALID AS A WAIVER AND RELEASE UNDER SECTION 85-7-419, MISSISSIPPI CODE."
+    },
+    "unconditional-progress": {
+     "title": "Interim Waiver and Release Upon Payment (Unconditional)",
+     "statute_ref": "Miss. Code § 85-7-419; § 85-7-433",
+     "notice": "THIS DOCUMENT WAIVES AND RELEASES LIEN AND BOND RIGHTS REGARDING THE SAID PROPERTY TO THE EXTENT (AND ONLY TO THE EXTENT) SET FORTH ABOVE. THIS WAIVER IS EFFECTIVE UPON ACTUAL RECEIPT OF PAYMENT AND, EVEN IF YOU HAVE NOT ACTUALLY RECEIVED SUCH PAYMENT, 60 DAYS AFTER THE DATE STATED ABOVE UNLESS YOU FILE AN AFFIDAVIT OF NONPAYMENT OR A CLAIM OF LIEN BEFORE THE 60-DAY PERIOD EXPIRES. THE FAILURE TO INCLUDE THIS NOTICE LANGUAGE ON THE FACE OF THE FORM SHALL RENDER THE FORM UNENFORCEABLE AND INVALID AS A WAIVER AND RELEASE UNDER SECTION 85-7-419, MISSISSIPPI CODE."
+    },
+    "conditional-final": {
+     "title": "Waiver and Release Upon Final Payment (Conditional)",
+     "statute_ref": "Miss. Code § 85-7-419; § 85-7-433",
+     "notice": "THIS DOCUMENT WAIVES AND RELEASES LIEN AND BOND RIGHTS REGARDING THE SAID PROPERTY TO THE EXTENT (AND ONLY TO THE EXTENT) SET FORTH ABOVE. THIS WAIVER IS EFFECTIVE UPON ACTUAL RECEIPT OF PAYMENT AND, EVEN IF YOU HAVE NOT ACTUALLY RECEIVED SUCH PAYMENT, 60 DAYS AFTER THE DATE STATED ABOVE UNLESS YOU FILE AN AFFIDAVIT OF NONPAYMENT OR A CLAIM OF LIEN BEFORE THE 60-DAY PERIOD EXPIRES. THE FAILURE TO INCLUDE THIS NOTICE LANGUAGE ON THE FACE OF THE FORM SHALL RENDER THE FORM UNENFORCEABLE AND INVALID AS A WAIVER AND RELEASE UNDER SECTION 85-7-419, MISSISSIPPI CODE."
+    },
+    "unconditional-final": {
+     "title": "Waiver and Release Upon Final Payment (Unconditional)",
+     "statute_ref": "Miss. Code § 85-7-419; § 85-7-433",
+     "notice": "THIS DOCUMENT WAIVES AND RELEASES LIEN AND BOND RIGHTS REGARDING THE SAID PROPERTY TO THE EXTENT (AND ONLY TO THE EXTENT) SET FORTH ABOVE. THIS WAIVER IS EFFECTIVE UPON ACTUAL RECEIPT OF PAYMENT AND, EVEN IF YOU HAVE NOT ACTUALLY RECEIVED SUCH PAYMENT, 60 DAYS AFTER THE DATE STATED ABOVE UNLESS YOU FILE AN AFFIDAVIT OF NONPAYMENT OR A CLAIM OF LIEN BEFORE THE 60-DAY PERIOD EXPIRES. THE FAILURE TO INCLUDE THIS NOTICE LANGUAGE ON THE FACE OF THE FORM SHALL RENDER THE FORM UNENFORCEABLE AND INVALID AS A WAIVER AND RELEASE UNDER SECTION 85-7-419, MISSISSIPPI CODE."
+    }
+   },
+   "slug": "mississippi"
+  },
+  "missouri": {
+   "name": "Missouri",
+   "abbr": "MO",
+   "citation": "RSMo § 429.005",
+   "family": "gen",
+   "release_scope": "construction lien and bond rights",
+   "statutory_forms": "RSMo § 429.005 makes an agreement to waive lien rights, made in anticipation of and in consideration for payment, unenforceable unless it follows the statutory waiver wording, and it protects other lien rights not covered by a proper waiver.",
+   "notary_rule": "Missouri's statute does not require notarization of lien waivers.",
+   "witness_rule": "No witness or seal is required.",
+   "mapping_note": "Missouri's statute supplies limited statutory wording tied to specific payment situations, so these pages use a clear general structure; compare it to § 429.005 for your payment type.",
+   "warning": "Missouri limits when a lien waiver is enforceable. Check RSMo § 429.005 to confirm that the waiver you give is tied to a payment actually received and follows the required statutory wording where it applies.",
+   "alert": {
+    "level": "info",
+    "title": "Missouri statutory limits",
+    "text": "RSMo § 429.005 restricts waivers made in anticipation of and in consideration for payment. Use conditional forms until funds clear, name the exact amount and period, and confirm applicability to your payment type."
+   },
+   "notary_block": null,
+   "witness_block": false,
+   "seal_block": false,
+   "notice_large": false,
+   "overview": "Missouri's lien statute restricts waivers given in anticipation of payment and supplies statutory wording for some situations. Contractors should tie every waiver to a payment actually received and a defined period of work.",
+   "mistakes": [
+    "Signing an unconditional waiver for a check that has not been deposited or cleared.",
+    "Waiving 'all lien rights' without a through date, so the release reaches work not yet billed.",
+    "Treating a lender's or title company's form as the statutory one; read it against § 429.005 before signing."
+   ],
+   "faq_pool": [
+    [
+     "Does Missouri have a statutory lien waiver form?",
+     "RSMo § 429.005 supplies statutory waiver wording for waivers given in anticipation of and in consideration for payment. Confirm whether it applies to your payment before choosing wording."
+    ],
+    [
+     "Does a Missouri lien waiver need a notary?",
+     "The statute does not require notarization. Some lenders and title companies ask for it as a closing preference, but it is not a statutory condition."
+    ],
+    [
+     "Can I waive Missouri lien rights in advance?",
+     "Section 429.005 makes agreements to waive lien rights, made in anticipation of and in consideration for payment, unenforceable except in the statutory way."
+    ],
+    [
+     "Should I use conditional or unconditional waivers in Missouri?",
+     "Use conditional waivers while a payment is outstanding, and unconditional only after the funds have cleared your account, since an unconditional release is effective on signing."
+    ]
+   ],
+   "forms": {
+    "conditional-progress": {
+     "title": "Conditional Waiver and Release of Lien on Progress Payment",
+     "statute_ref": "RSMo § 429.005",
+     "notice": null
+    },
+    "unconditional-progress": {
+     "title": "Unconditional Waiver and Release of Lien on Progress Payment",
+     "statute_ref": "RSMo § 429.005",
+     "notice": null
+    },
+    "conditional-final": {
+     "title": "Conditional Waiver and Release of Lien on Final Payment",
+     "statute_ref": "RSMo § 429.005",
+     "notice": null
+    },
+    "unconditional-final": {
+     "title": "Unconditional Waiver and Release of Lien on Final Payment",
+     "statute_ref": "RSMo § 429.005",
+     "notice": null
+    }
+   },
+   "slug": "missouri"
+  },
+  "nevada": {
+   "name": "Nevada",
+   "abbr": "NV",
+   "citation": "NRS § 108.2457",
+   "family": "ca",
+   "release_scope": "mechanic's lien, any right arising from a payment bond that complies with a state or federal statute, any common law payment bond right, any claim for payment, and any rights under any similar ordinance, rule, or statute related to claims or payment rights for persons in the undersigned's position",
+   "statutory_forms": "NRS § 108.2457 prescribes four forms and makes a lien claimant's waiver unenforceable unless it uses the matching form; a waiver is also void if the check or other instrument exchanged for it does not clear.",
+   "notary_rule": "Nevada does not require notarization of lien waivers.",
+   "witness_rule": "No witness or seal is required, but the notice on the unconditional forms must be in type at least as large as the largest type in the document.",
+   "mapping_note": "Nevada's four statutory forms map one-to-one to the four waiver types on this site.",
+   "warning": "Nevada waivers are unenforceable unless they use the statutory form. The unconditional forms must show the notice in type at least as large as the largest type in the document, and a waiver is void if the exchanged payment instrument does not clear.",
+   "alert": {
+    "level": "info",
+    "title": "Nevada statutory forms",
+    "text": "NRS § 108.2457 requires the matching statutory form. The statutory notice on unconditional waivers is shown in type as large as the document's headline, and a check that fails to clear voids the waiver. No notary is needed."
+   },
+   "notary_block": null,
+   "witness_block": false,
+   "seal_block": false,
+   "notice_large": true,
+   "overview": "Nevada requires a claimant's waiver to be on the statutory form for the circumstance, and it ties each waiver to the payment actually received. A check that bounces voids the waiver given in exchange for it.",
+   "mistakes": [
+    "Shrinking the statutory notice on an unconditional form; Nevada requires it in type at least as large as the largest type in the document.",
+    "Not recording pending change orders and disputed items in Exceptions, which the progress forms are designed to preserve.",
+    "Releasing rights on a two-party joint check without confirming it has been cashed by every payee."
+   ],
+   "faq_pool": [
+    [
+     "Must Nevada lien waivers use the statutory forms?",
+     "Yes. Under NRS § 108.2457(5), a waiver and release given by a lien claimant is unenforceable unless it is in the statutory form for the circumstances."
+    ],
+    [
+     "Does a Nevada lien waiver need to be notarized?",
+     "No. The statutory forms do not require a notary, acknowledgment or witness."
+    ],
+    [
+     "What if the check for a Nevada waiver bounces?",
+     "A waiver given in exchange for a check or other instrument that does not clear is void, so your lien rights are not released by it."
+    ],
+    [
+     "How big must the notice be on Nevada unconditional forms?",
+     "The statutory notice must appear in type at least as large as the largest type used in the document, so it cannot be buried in fine print."
+    ]
+   ],
+   "forms": {
+    "conditional-progress": {
+     "title": "Conditional Waiver and Release Upon Progress Payment",
+     "statute_ref": "NRS § 108.2457(5)",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES THE CLAIMANT'S LIEN, STOP PAYMENT NOTICE, AND PAYMENT BOND RIGHTS EFFECTIVE ON RECEIPT OF PAYMENT. A PERSON SHOULD NOT RELY ON THIS DOCUMENT UNLESS SATISFIED THAT THE CLAIMANT HAS RECEIVED PAYMENT."
+    },
+    "unconditional-progress": {
+     "title": "Unconditional Waiver and Release Upon Progress Payment",
+     "statute_ref": "NRS § 108.2457(5)",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES RIGHTS UNCONDITIONALLY AND STATES THAT YOU HAVE BEEN PAID FOR GIVING UP THOSE RIGHTS. THIS DOCUMENT IS ENFORCEABLE AGAINST YOU IF YOU SIGN IT, EVEN IF YOU HAVE NOT BEEN PAID. IF YOU HAVE NOT BEEN PAID, USE A CONDITIONAL RELEASE FORM."
+    },
+    "conditional-final": {
+     "title": "Conditional Waiver and Release Upon Final Payment",
+     "statute_ref": "NRS § 108.2457(5)",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES THE CLAIMANT'S LIEN, STOP PAYMENT NOTICE, AND PAYMENT BOND RIGHTS EFFECTIVE ON RECEIPT OF PAYMENT. A PERSON SHOULD NOT RELY ON THIS DOCUMENT UNLESS SATISFIED THAT THE CLAIMANT HAS RECEIVED PAYMENT."
+    },
+    "unconditional-final": {
+     "title": "Unconditional Waiver and Release Upon Final Payment",
+     "statute_ref": "NRS § 108.2457(5)",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES RIGHTS UNCONDITIONALLY AND STATES THAT YOU HAVE BEEN PAID FOR GIVING UP THOSE RIGHTS. THIS DOCUMENT IS ENFORCEABLE AGAINST YOU IF YOU SIGN IT, EVEN IF YOU HAVE NOT BEEN PAID. IF YOU HAVE NOT BEEN PAID, USE A CONDITIONAL RELEASE FORM."
+    }
+   },
+   "slug": "nevada"
+  },
+  "texas": {
+   "name": "Texas",
+   "abbr": "TX",
+   "citation": "Tex. Prop. Code § 53.284",
+   "family": "ca",
+   "release_scope": "mechanic's lien, any right arising from a payment bond that complies with a state or federal statute, any common law payment bond right, any claim for payment, and any rights under any similar ordinance, rule, or statute related to claims or payment rights for persons in the undersigned's position",
+   "statutory_forms": "Tex. Prop. Code § 53.284 prescribes four forms, and § 53.281 makes a waiver effective only if it substantially complies with a prescribed form, is signed by the claimant or its agent, and, if conditional, evidence of payment exists.",
+   "notary_rule": "Notarization is not required for waivers under original contracts executed on or after January 1, 2022; contracts signed earlier remain under the previous rule that required notarization.",
+   "witness_rule": "No witness or corporate seal is required.",
+   "mapping_note": "Texas publishes exactly four forms, so each page here corresponds to one form in § 53.284.",
+   "warning": "Texas waivers are unenforceable unless they substantially comply with a § 53.284 form. For original contracts entered into before January 1, 2022, the prior rule requiring notarization still applies.",
+   "alert": {
+    "level": "info",
+    "title": "Texas: notarization no longer required (contracts on or after 1/1/2022)",
+    "text": "Under Tex. Prop. Code § 53.284 as amended by H.B. 2237, notarization is not required for waivers on original contracts executed on or after January 1, 2022. For an older original contract, tick the box below to add a notary block."
+   },
+   "notary_block": "optional_pre2022",
+   "witness_block": false,
+   "seal_block": false,
+   "notice_large": false,
+   "overview": "Texas uses four statutory waiver forms, and a waiver is effective only if it substantially complies with one of them. Since January 1, 2022 notarization is no longer part of the rule for new original contracts, but legacy jobs can still need it.",
+   "mistakes": [
+    "Notarizing or not notarizing by habit; check the date of the original contract before deciding.",
+    "Signing an unconditional release when the payer only promised to pay later; Texas restricts requiring one before payment.",
+    "Leaving the invoice or payment application number blank, which makes the release harder to match to a draw."
+   ],
+   "faq_pool": [
+    [
+     "Do Texas lien waivers need to be notarized?",
+     "Not for waivers under original contracts executed on or after January 1, 2022. For earlier original contracts, the prior rule requiring notarization applies, so check the contract date."
+    ],
+    [
+     "When is a Texas conditional waiver effective?",
+     "A conditional release is effective only if evidence of payment to the claimant exists, in addition to substantial compliance with the form and a signature by the claimant or its agent."
+    ],
+    [
+     "Can a Texas owner demand an unconditional waiver before paying?",
+     "Section 53.283 restricts requiring an unconditional waiver and release before the claimant has actually been paid, which is why conditional forms exist for pending checks."
+    ],
+    [
+     "Are the Texas waiver forms mandatory?",
+     "A waiver is unenforceable unless it substantially complies with one of the forms prescribed in § 53.284, so deviating from the statutory wording puts the release at risk."
+    ]
+   ],
+   "forms": {
+    "conditional-progress": {
+     "title": "Conditional Waiver and Release on Progress Payment",
+     "statute_ref": "Tex. Prop. Code § 53.284",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES THE CLAIMANT'S LIEN, STOP PAYMENT NOTICE, AND PAYMENT BOND RIGHTS EFFECTIVE ON RECEIPT OF PAYMENT. A PERSON SHOULD NOT RELY ON THIS DOCUMENT UNLESS SATISFIED THAT THE CLAIMANT HAS RECEIVED PAYMENT."
+    },
+    "unconditional-progress": {
+     "title": "Unconditional Waiver and Release on Progress Payment",
+     "statute_ref": "Tex. Prop. Code § 53.284",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES RIGHTS UNCONDITIONALLY AND STATES THAT YOU HAVE BEEN PAID FOR GIVING UP THOSE RIGHTS. THIS DOCUMENT IS ENFORCEABLE AGAINST YOU IF YOU SIGN IT, EVEN IF YOU HAVE NOT BEEN PAID. IF YOU HAVE NOT BEEN PAID, USE A CONDITIONAL RELEASE FORM."
+    },
+    "conditional-final": {
+     "title": "Conditional Waiver and Release on Final Payment",
+     "statute_ref": "Tex. Prop. Code § 53.284",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES THE CLAIMANT'S LIEN, STOP PAYMENT NOTICE, AND PAYMENT BOND RIGHTS EFFECTIVE ON RECEIPT OF PAYMENT. A PERSON SHOULD NOT RELY ON THIS DOCUMENT UNLESS SATISFIED THAT THE CLAIMANT HAS RECEIVED PAYMENT."
+    },
+    "unconditional-final": {
+     "title": "Unconditional Waiver and Release on Final Payment",
+     "statute_ref": "Tex. Prop. Code § 53.284",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES RIGHTS UNCONDITIONALLY AND STATES THAT YOU HAVE BEEN PAID FOR GIVING UP THOSE RIGHTS. THIS DOCUMENT IS ENFORCEABLE AGAINST YOU IF YOU SIGN IT, EVEN IF YOU HAVE NOT BEEN PAID. IF YOU HAVE NOT BEEN PAID, USE A CONDITIONAL RELEASE FORM."
+    }
+   },
+   "slug": "texas"
+  },
+  "utah": {
+   "name": "Utah",
+   "abbr": "UT",
+   "citation": "Utah Code § 38-1a-802",
+   "family": "ca",
+   "release_scope": "mechanic's lien, any right arising from a payment bond that complies with a state or federal statute, any common law payment bond right, any claim for payment, and any rights under any similar ordinance, rule, or statute related to claims or payment rights for persons in the undersigned's position",
+   "statutory_forms": "Utah Code § 38-1a-802 sets out four forms and provides that a claimant's written consent waiving or limiting a lien right is not enforceable unless it is in the statutory form; payment by check must be presented and paid by the drawee bank.",
+   "notary_rule": "Utah does not require notarization of lien waivers.",
+   "witness_rule": "No witness or seal is required.",
+   "mapping_note": "Utah's four statutory forms map one-to-one to the four waiver types on this site, and each starts with the property, customer and invoice details.",
+   "warning": "Utah waivers must use the statutory form to be enforceable. A conditional waiver takes effect only when the check is presented to and paid by the bank on which it is drawn.",
+   "alert": {
+    "level": "info",
+    "title": "Utah statutory forms",
+    "text": "Utah Code § 38-1a-802 provides four forms that open with the property name, property location, the undersigned's customer and the invoice or payment application number. Fill those fields carefully; no notary is needed."
+   },
+   "notary_block": null,
+   "witness_block": false,
+   "seal_block": false,
+   "notice_large": false,
+   "overview": "Utah requires its statutory waiver forms for a claimant's written waiver or limitation of lien rights, and the forms are keyed to a specific invoice or payment application. A conditional waiver takes effect only when the bank pays the check.",
+   "mistakes": [
+    "Leaving the invoice or payment application number blank, so the release cannot be tied to the draw it was given for.",
+    "Using an unconditional form when the check is still in the mail; Utah's conditional form waits for the bank to pay the check.",
+    "Listing the wrong customer; the form is addressed to the undersigned's own customer, not the owner."
+   ],
+   "faq_pool": [
+    [
+     "Does Utah require statutory lien waiver forms?",
+     "Yes. Under Utah Code § 38-1a-802, a claimant's written consent that waives or limits a lien right is unenforceable unless it is on the statutory form."
+    ],
+    [
+     "Does a Utah lien waiver need to be notarized?",
+     "No. The four statutory forms are signed by the claimant or its authorized agent and do not include a notary block."
+    ],
+    [
+     "What details does the Utah form ask for first?",
+     "Property name, property location, the undersigned's customer, and the invoice or payment application number. Match these to your pay application so the release is tied to the right draw."
+    ],
+    [
+     "When does a Utah conditional waiver take effect?",
+     "When the check is properly endorsed and has been presented to and paid by the depository institution on which it is drawn, not when it is merely delivered."
+    ]
+   ],
+   "forms": {
+    "conditional-progress": {
+     "title": "Utah Conditional Waiver and Release Upon Progress Payment",
+     "statute_ref": "Utah Code § 38-1a-802",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES THE CLAIMANT'S LIEN, STOP PAYMENT NOTICE, AND PAYMENT BOND RIGHTS EFFECTIVE ON RECEIPT OF PAYMENT. A PERSON SHOULD NOT RELY ON THIS DOCUMENT UNLESS SATISFIED THAT THE CLAIMANT HAS RECEIVED PAYMENT."
+    },
+    "unconditional-progress": {
+     "title": "Utah Unconditional Waiver and Release Upon Progress Payment",
+     "statute_ref": "Utah Code § 38-1a-802",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES RIGHTS UNCONDITIONALLY AND STATES THAT YOU HAVE BEEN PAID FOR GIVING UP THOSE RIGHTS. THIS DOCUMENT IS ENFORCEABLE AGAINST YOU IF YOU SIGN IT, EVEN IF YOU HAVE NOT BEEN PAID. IF YOU HAVE NOT BEEN PAID, USE A CONDITIONAL RELEASE FORM."
+    },
+    "conditional-final": {
+     "title": "Utah Conditional Waiver and Release Upon Final Payment",
+     "statute_ref": "Utah Code § 38-1a-802",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES THE CLAIMANT'S LIEN, STOP PAYMENT NOTICE, AND PAYMENT BOND RIGHTS EFFECTIVE ON RECEIPT OF PAYMENT. A PERSON SHOULD NOT RELY ON THIS DOCUMENT UNLESS SATISFIED THAT THE CLAIMANT HAS RECEIVED PAYMENT."
+    },
+    "unconditional-final": {
+     "title": "Utah Unconditional Waiver and Release Upon Final Payment",
+     "statute_ref": "Utah Code § 38-1a-802",
+     "notice": "NOTICE: THIS DOCUMENT WAIVES RIGHTS UNCONDITIONALLY AND STATES THAT YOU HAVE BEEN PAID FOR GIVING UP THOSE RIGHTS. THIS DOCUMENT IS ENFORCEABLE AGAINST YOU IF YOU SIGN IT, EVEN IF YOU HAVE NOT BEEN PAID. IF YOU HAVE NOT BEEN PAID, USE A CONDITIONAL RELEASE FORM."
+    }
+   },
+   "slug": "utah"
+  },
+  "wyoming": {
+   "name": "Wyoming",
+   "abbr": "WY",
+   "citation": "Wyo. Stat. § 29-10-101",
+   "family": "fl",
+   "release_scope": "construction lien and bond rights",
+   "statutory_forms": "Wyo. Stat. § 29-10-101 contains the statutory lien waiver form alongside the preliminary notice of right to lien, and the form is designed to be completed for either interim or final payment.",
+   "notary_rule": "Wyoming's statutory waiver is executed before a notary public, so a notary acknowledgment block is part of the printable form.",
+   "witness_rule": "No separate witness or seal is required beyond the notary block.",
+   "mapping_note": "Wyoming's statute provides a single waiver form. The four types here adapt that structure for progress or final payment and conditional or unconditional timing.",
+   "warning": "Wyoming's statutory waiver form is executed before a notary public. Use the statutory wording without changes and confirm it against Wyo. Stat. § 29-10-101 before signing.",
+   "alert": {
+    "level": "warn",
+    "title": "Wyoming: notary block added automatically",
+    "text": "Wyoming's statutory waiver is notarized, so a Notary Public acknowledgment block is appended to the printable document. Sign in front of the notary; do not pre-sign."
+   },
+   "notary_block": "auto",
+   "witness_block": false,
+   "seal_block": false,
+   "notice_large": false,
+   "overview": "Wyoming places its lien waiver form in Title 29, next to the preliminary notice of right to lien, and the form is executed before a notary. Treat the notary step as part of getting paid, not an afterthought.",
+   "mistakes": [
+    "Signing the waiver before meeting the notary, which defeats the acknowledgment.",
+    "Adapting the form with custom recitals; use the statutory wording unchanged.",
+    "Sending an unsigned or un-notarized copy by email and expecting the owner to release funds against it."
+   ],
+   "faq_pool": [
+    [
+     "Do Wyoming lien waivers need to be notarized?",
+     "Wyoming's statutory waiver form in § 29-10-101 is executed before a notary public, and this tool appends the notary block to the printable waiver."
+    ],
+    [
+     "Where is the Wyoming lien waiver form found?",
+     "In Wyo. Stat. § 29-10-101, which is titled as the preliminary notice of right to lien and lien waiver form."
+    ],
+    [
+     "Can I use a different waiver form in Wyoming?",
+     "The statute supplies the form, so stay with its wording. Custom recitals can invite arguments about what was actually waived and delay the release of funds."
+    ],
+    [
+     "Is a conditional waiver safe in Wyoming?",
+     "Yes, when a payment is pending. A conditional waiver releases rights only once the stated payment is received, while an unconditional one releases them on signing."
+    ]
+   ],
+   "forms": {
+    "conditional-progress": {
+     "title": "Waiver and Release of Lien on Progress Payment (Conditional)",
+     "statute_ref": "Wyo. Stat. § 29-10-101",
+     "notice": null
+    },
+    "unconditional-progress": {
+     "title": "Waiver and Release of Lien on Progress Payment (Unconditional)",
+     "statute_ref": "Wyo. Stat. § 29-10-101",
+     "notice": null
+    },
+    "conditional-final": {
+     "title": "Waiver and Release of Lien on Final Payment (Conditional)",
+     "statute_ref": "Wyo. Stat. § 29-10-101",
+     "notice": null
+    },
+    "unconditional-final": {
+     "title": "Waiver and Release of Lien on Final Payment (Unconditional)",
+     "statute_ref": "Wyo. Stat. § 29-10-101",
+     "notice": null
+    }
+   },
+   "slug": "wyoming"
+  }
+ }
+}
