@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.example.com/sitemap.xml
+Sitemap: https://abdullah-shafiq-git.github.io/lien-waiver-site/sitemap.xml

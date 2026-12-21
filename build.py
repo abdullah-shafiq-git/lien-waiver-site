@@ -19,7 +19,7 @@ from pathlib import Path
 # ----------------------------------------------------------------------------
 # CONFIG  (the only place the production domain is set)
 # ----------------------------------------------------------------------------
-SITE_URL = "https://www.example.com"      # no trailing slash; replace before deploying
+SITE_URL = "https://abdullah-shafiq-git.github.io/lien-waiver-site"      # no trailing slash; replace before deploying
 SITE_NAME = "US Statutory Lien Waiver Generator"
 REVIEWED = "December 2026"                  # shown as "statutory data last reviewed"
 # ----------------------------------------------------------------------------
