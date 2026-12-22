@@ -266,29 +266,50 @@
   }
   async function tryUnlock(key) {
     var clean = String(key || '').trim();
-    if (!clean) return false;
+    if (!clean) {
+      window.__lwLastErr = 'Please paste your license key first.';
+      return false;
+    }
     if (validKey(clean)) {
       store(STORE_UNLOCK, JSON.stringify({ key: clean.toUpperCase().replace(/\s+/g, ''), ts: Date.now() }));
       applyUnlock();
       return true;
     }
-    try {
-      var apiUrl = ['https://', 'api', '.gumroad', '.com/v2/licenses/verify'].join('');
-      var body = new URLSearchParams({
-        product_id: 'LligCLC--jbli2GbMqOTZQ==',
-        license_key: clean,
-        increment_uses_count: 'true'
-      });
-      var res = await fetch(apiUrl, { method: 'POST', body: body });
-      var data = await res.json();
-      if (!data.success) return false;
-      if (data.purchase && (data.purchase.refunded || data.purchase.chargebacked)) return false;
-      store(STORE_UNLOCK, JSON.stringify({ key: clean, ts: Date.now() }));
-      applyUnlock();
-      return true;
-    } catch (e) {
-      return false;
+    var verifyUrl = ['https://', 'api', '.gumroad', '.com/v2/licenses/verify'].join('');
+    var endpoints = [
+      verifyUrl,
+      'https://corsproxy.io?' + encodeURIComponent(verifyUrl)
+    ];
+    var lastErr = 'That license key is not valid. Check your Gumroad receipt and try again.';
+    for (var i = 0; i < endpoints.length; i++) {
+      try {
+        var body = new URLSearchParams({
+          product_id: 'LligCLC--jbli2GbMqOTZQ==',
+          license_key: clean,
+          increment_uses_count: 'true'
+        });
+        var res = await fetch(endpoints[i], {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString()
+        });
+        var data = await res.json();
+        if (data && data.success) {
+          if (data.purchase && (data.purchase.refunded || data.purchase.chargebacked)) {
+            window.__lwLastErr = 'This purchase was refunded or disputed.';
+            return false;
+          }
+          store(STORE_UNLOCK, JSON.stringify({ key: clean, ts: Date.now() }));
+          applyUnlock();
+          return true;
+        }
+        if (data && data.message) lastErr = data.message;
+      } catch (e) {
+        lastErr = 'Verification request blocked by browser/network. Try again in a moment.';
+      }
     }
+    window.__lwLastErr = lastErr;
+    return false;
   }
   function openModal() { var m = $('unlock-modal'); if (!m) return; m.hidden = false; var i = $('unlock-input'); if (i) { i.value = ''; i.focus(); } $('unlock-err').textContent = ''; }
   function closeModal() { var m = $('unlock-modal'); if (m) m.hidden = true; }
@@ -304,7 +325,7 @@
     var link = $('open-page');
     if (link) {
       var st = D.states[cur.state];
-      link.href = '/' + cur.state + '-' + cur.form + '/';
+      link.href = '/lien-waiver-site/' + cur.state + '-' + cur.form + '/';
       link.textContent = 'Open the dedicated ' + st.name + ' ' + D.forms[cur.form].short + ' page \u2192';
     }
   }
@@ -415,8 +436,20 @@
   if ($('btn-have-key')) $('btn-have-key').addEventListener('click', openModal);
   if ($('unlock-cancel')) $('unlock-cancel').addEventListener('click', closeModal);
   if ($('unlock-apply')) $('unlock-apply').addEventListener('click', async function () {
-    if (await tryUnlock($('unlock-input').value)) { closeModal(); toast('Clean PDF unlocked on this device'); }
-    else $('unlock-err').textContent = 'That code is not valid. Check your receipt email and try again.';
+    var btn = $('unlock-apply');
+    var err = $('unlock-err');
+    err.textContent = '';
+    btn.disabled = true;
+    btn.textContent = 'Checking...';
+    var ok = await tryUnlock($('unlock-input').value);
+    btn.disabled = false;
+    btn.textContent = 'Unlock';
+    if (ok) {
+      closeModal();
+      toast('Clean PDF unlocked on this device');
+    } else {
+      err.textContent = window.__lwLastErr || 'That code is not valid. Check your receipt email and try again.';
+    }
   });
   if ($('unlock-input')) $('unlock-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('unlock-apply').click(); if (e.key === 'Escape') closeModal(); });
   document.querySelectorAll('[data-open-unlock]').forEach(function (b) { b.addEventListener('click', openModal); });

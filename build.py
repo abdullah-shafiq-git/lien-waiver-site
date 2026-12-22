@@ -5,7 +5,7 @@ Static site builder for the US Statutory Construction Lien Waiver Generator.
     python3 build.py
 
 Reads config/states.json and writes 65 static pages, sitemap.xml, robots.txt and
-assets/states-data.js?v=4 next to this file. No dependencies beyond the Python 3.8+ stdlib.
+assets/states-data.js?v=5 next to this file. No dependencies beyond the Python 3.8+ stdlib.
 """
 import re
 import datetime
@@ -110,7 +110,7 @@ def head(title, desc, path, schemas, noindex=False):
     s.append('<meta name="twitter:title" content="%s">' % esc(title, quote=True))
     s.append('<meta name="twitter:description" content="%s">' % esc(desc, quote=True))
     s.append('<link rel="icon" href="data:image/svg+xml,%s">' % esc("%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23C8102E'/%3E%3Cpath d='M9 8h9v3h-6v5h5v3h-5v5H9z' fill='%23fff'/%3E%3C/svg%3E"))
-    s.append('<link rel="stylesheet" href="/lien-waiver-site/assets/styles.css?v=4">')
+    s.append('<link rel="stylesheet" href="/lien-waiver-site/assets/styles.css?v=5">')
     for sc in schemas:
         s.append('<script type="application/ld+json">%s</script>' % jsonld(sc))
     return "\n".join(s)
@@ -149,9 +149,9 @@ YEAR_BADGE = '<span class="year-badge">Updated for <span data-current-year></spa
 
 def doc(title, desc, path, schemas, main_html, body_attrs="", scripts=True, noindex=False):
     main_html = main_html.replace("<h1>", YEAR_BADGE + "<h1>", 1)
-    tail = '<script src="/lien-waiver-site/assets/app.js?v=4"></script>'
+    tail = '<script src="/lien-waiver-site/assets/app.js?v=5"></script>'
     if scripts:
-        tail = '<script src="/lien-waiver-site/assets/states-data.js?v=4"></script><script src="/lien-waiver-site/assets/app.js?v=4"></script>'
+        tail = '<script src="/lien-waiver-site/assets/states-data.js?v=5"></script><script src="/lien-waiver-site/assets/app.js?v=5"></script>'
     return ("<!doctype html>\n<html lang=\"en\">\n<head>\n%s\n</head>\n<body%s>\n%s\n<main id=\"main\">\n%s\n</main>\n%s\n%s\n</body>\n</html>\n" %
             (head(title, desc, path, schemas, noindex), (" " + body_attrs) if body_attrs else "", header_html(), main_html, footer_html(), tail))
 
@@ -505,8 +505,8 @@ def build_trust():
         ["Browser-only.", "Free preview.", "Clean PDF just $9.", "Built for contractors.", "No signup."],
         "<h2>What this tool is</h2><p>The Lien Waiver Generator is a free, browser-only formatting tool for the twelve U.S. states that publish statutory lien waiver forms or regulate them closely: Arizona, California, Florida, Georgia, Massachusetts, Michigan, Mississippi, Missouri, Nevada, Texas, Utah and Wyoming. It was built for subcontractors, suppliers and construction bookkeepers who send a waiver with every pay application and are tired of rebuilding the same document.</p>"
         "<h2>What it does</h2><p>You choose a state and one of four waiver types, enter the job and payment details, and the tool lays out a printable waiver with the right statutory citation, notice language, notary or witness block and an exceptions section for retention and disputed claims. Your company details can be saved in your own browser so the next waiver takes seconds.</p>"
-        "<h2>What it does not do</h2><p>It is not a law firm, it does not provide legal advice, and it cannot certify that a particular waiver satisfies a particular statute for your situation. Statutes change, and courts read &ldquo;substantial compliance&rdquo; differently. Read the <a href=\"/disclaimer/\">disclaimer</a>, compare the output with the current state code before signing, and ask a construction attorney about large or disputed jobs.</p>"
-        "<h2>How the pricing works</h2><p>The preview and a watermarked draft PDF are free. A $9 receipt code removes the watermark on your device so you can print a clean copy. There are no accounts and no subscriptions. See the <a href=\"/privacy/\">privacy page</a> for how your data is handled.</p>"
+        "<h2>What it does not do</h2><p>It is not a law firm, it does not provide legal advice, and it cannot certify that a particular waiver satisfies a particular statute for your situation. Statutes change, and courts read &ldquo;substantial compliance&rdquo; differently. Read the <a href=\"/lien-waiver-site/disclaimer/\">disclaimer</a>, compare the output with the current state code before signing, and ask a construction attorney about large or disputed jobs.</p>"
+        "<h2>How the pricing works</h2><p>The preview and a watermarked draft PDF are free. A $9 receipt code removes the watermark on your device so you can print a clean copy. There are no accounts and no subscriptions. See the <a href=\"/lien-waiver-site/privacy/\">privacy page</a> for how your data is handled.</p>"
         "<h2>Data currency</h2><p>Statutory references were last reviewed in %s. If you spot a change in your state's law, please let us know so the data can be corrected.</p>" % REVIEWED,
         "AboutPage"))
     out.append(trust("/disclaimer/",
@@ -584,7 +584,7 @@ def main():
     write_data_js()
     write_sitemap_robots()
     assert len(PAGES) == 65, "expected 65 pages, built %d" % len(PAGES)
-    print("Built %d pages + sitemap.xml + robots.txt + assets/states-data.js?v=4 (SITE_URL=%s)" % (len(PAGES), SITE_URL))
+    print("Built %d pages + sitemap.xml + robots.txt + assets/states-data.js?v=5 (SITE_URL=%s)" % (len(PAGES), SITE_URL))
 
 
 if __name__ == "__main__":
