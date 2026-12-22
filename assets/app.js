@@ -8,24 +8,19 @@
   /* =====================================================================
    * CONFIG — edit these before deploying
    * ===================================================================== */
-  // Paste your Gumroad / Paddle / Lemon Squeezy checkout link here.
-  var CHECKOUT_URL = 'https://your-store.gumroad.com/l/lien-waiver-pdf';
+  var CHECKOUT_URL = 'https://chabdullah1.gumroad.com/l/lien-waiver-unlock?wanted=true';
   var PRICE_LABEL = '$9';
-  // Unlock keys look like LW27-XXXX-XXXX-XXXX (last character is a checksum).
-  // Generate keys with:  python3 keygen.py 25     (see keygen.py; keep UNLOCK_SALT in sync)
-  var UNLOCK_PREFIX = 'LW27';
-  var UNLOCK_SALT = 48611;
-  // Optional explicit allow-list of receipt codes (uppercase). Leave empty to use the checksum format only.
-  var UNLOCK_KEYS = [];
+  // Gumroad > product > Content tab > License key block > "Product ID". Paste it here.
+  var GUMROAD_PRODUCT_ID = 'LligCLC--jbli2GbMqOTZQ==';
   // How long an unlock stays active in this browser.
   var UNLOCK_VALID_HOURS = 24;
-  // NOTE: any client-side check is a deterrent, not DRM. For hard enforcement, issue single-use
-  // keys from your checkout provider and rotate UNLOCK_SALT / UNLOCK_KEYS regularly.
+  // NOTE: any client-side check is a deterrent, not DRM.
+  // Site root, worked out from this script's own address (works in a GitHub Pages subfolder).
+  var BASE = (typeof document !== 'undefined' && document.currentScript) ? document.currentScript.src.replace(/assets\/app\.js.*$/, '') : '/';
 
   var STORE_PROFILE = 'lw27_profile';
   var STORE_UNLOCK = 'lw27_unlock';
   var PROFILE_FIELDS = ['claimant_name', 'claimant_address', 'claimant_phone', 'claimant_license', 'signer_name', 'signer_title'];
-  var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
   /* =====================================================================
    * Pure helpers (also used by the Node test harness)
@@ -49,28 +44,23 @@
     return MONTHS[parseInt(m[2], 10) - 1] + ' ' + parseInt(m[3], 10) + ', ' + m[1];
   }
 
-  function checksumChar(payload11) {
-    var s = UNLOCK_SALT;
-    for (var i = 0; i < payload11.length; i++) {
-      s = (s * 31 + (ALPHA.indexOf(payload11.charAt(i)) + 1) * (i + 1)) % 32749;
-    }
-    return ALPHA.charAt(s % 32);
-  }
+  function cleanKey(input) { return String(input || '').replace(/\s+/g, '').toUpperCase(); }
 
-  function makeKey(payload11) {
-    var c = payload11 + checksumChar(payload11);
-    return UNLOCK_PREFIX + '-' + c.slice(0, 4) + '-' + c.slice(4, 8) + '-' + c.slice(8, 12);
-  }
-
-  function isValidKey(input) {
-    var k = String(input || '').toUpperCase().replace(/\s+/g, '');
-    if (!k) return false;
-    if (UNLOCK_KEYS.indexOf(k) !== -1) return true;
-    if (k.indexOf(UNLOCK_PREFIX + '-') !== 0 && k.indexOf(UNLOCK_PREFIX) !== 0) return false;
-    var body = k.slice(UNLOCK_PREFIX.length).replace(/-/g, '');
-    if (body.length !== 12) return false;
-    for (var i = 0; i < body.length; i++) if (ALPHA.indexOf(body.charAt(i)) === -1) return false;
-    return checksumChar(body.slice(0, 11)) === body.charAt(11);
+  // Asks Gumroad whether this license key was really sold. Resolves to '' (ok) or an error message.
+  function verifyKey(key) {
+    var k = cleanKey(key);
+    if (!k) return Promise.resolve('Please paste your license key.');
+    return fetch('https://api.gumroad.com/v2/licenses/verify', {
+      method: 'POST',
+      body: new URLSearchParams({ product_id: GUMROAD_PRODUCT_ID, license_key: k, increment_uses_count: 'false' })
+    }).then(function (res) {
+      return res.json().then(function (d) {
+        var buy = d.purchase || {};
+        if (d.success && !buy.refunded && !buy.chargebacked) return '';
+        if (res.status === 429 || res.status >= 500) return 'Gumroad is busy. Please try again in a minute.';
+        return 'That license key is not valid. Copy it again from your Gumroad receipt.';
+      });
+    }).catch(function () { return 'Could not reach Gumroad. Check your internet and try again.'; });
   }
 
   /* =====================================================================
@@ -201,7 +191,7 @@
   }
 
   /* exports for tests */
-  var api = { esc: esc, fmtMoney: fmtMoney, fmtDate: fmtDate, makeKey: makeKey, isValidKey: isValidKey, renderDoc: renderDoc, checksumChar: checksumChar };
+  var api = { esc: esc, fmtMoney: fmtMoney, fmtDate: fmtDate, verifyKey: verifyKey, renderDoc: renderDoc };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.LW = api;
   if (typeof document === 'undefined') return;
@@ -253,7 +243,7 @@
     if (!raw) return false;
     try {
       var o = JSON.parse(raw);
-      if (!o || !o.key || !isValidKey(o.key)) return false;
+      if (!o || !o.key) return false;
       return (Date.now() - o.ts) < UNLOCK_VALID_HOURS * 3600 * 1000;
     } catch (e) { return false; }
   }
@@ -265,10 +255,10 @@
     render();
   }
   function tryUnlock(key) {
-    if (!isValidKey(key)) return false;
-    store(STORE_UNLOCK, JSON.stringify({ key: String(key).toUpperCase().replace(/\s+/g, ''), ts: Date.now() }));
-    applyUnlock();
-    return true;
+    return verifyKey(key).then(function (err) {
+      if (!err) { store(STORE_UNLOCK, JSON.stringify({ key: cleanKey(key), ts: Date.now() })); applyUnlock(); }
+      return err;
+    });
   }
   function openModal() { var m = $('unlock-modal'); if (!m) return; m.hidden = false; var i = $('unlock-input'); if (i) { i.value = ''; i.focus(); } $('unlock-err').textContent = ''; }
   function closeModal() { var m = $('unlock-modal'); if (m) m.hidden = true; }
@@ -284,7 +274,7 @@
     var link = $('open-page');
     if (link) {
       var st = D.states[cur.state];
-      link.href = '/' + cur.state + '-' + cur.form + '/';
+      link.href = BASE + cur.state + '-' + cur.form + '/';
       link.textContent = 'Open the dedicated ' + st.name + ' ' + D.forms[cur.form].short + ' page \u2192';
     }
   }
@@ -395,8 +385,12 @@
   if ($('btn-have-key')) $('btn-have-key').addEventListener('click', openModal);
   if ($('unlock-cancel')) $('unlock-cancel').addEventListener('click', closeModal);
   if ($('unlock-apply')) $('unlock-apply').addEventListener('click', function () {
-    if (tryUnlock($('unlock-input').value)) { closeModal(); toast('Clean PDF unlocked on this device'); }
-    else $('unlock-err').textContent = 'That code is not valid. Check your receipt email and try again.';
+    var btn = this, msg = $('unlock-err');
+    btn.disabled = true; msg.textContent = 'Checking with Gumroad\u2026';
+    tryUnlock($('unlock-input').value).then(function (err) {
+      btn.disabled = false; msg.textContent = err;
+      if (!err) { closeModal(); toast('Clean PDF unlocked on this device'); }
+    });
   });
   if ($('unlock-input')) $('unlock-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('unlock-apply').click(); if (e.key === 'Escape') closeModal(); });
   document.querySelectorAll('[data-open-unlock]').forEach(function (b) { b.addEventListener('click', openModal); });
@@ -413,8 +407,7 @@
     var qp = new URLSearchParams(root.location.search);
     var uk = qp.get('unlock');
     if (uk) {
-      if (tryUnlock(uk)) toast('Clean PDF unlocked on this device');
-      else toast('Unlock code not recognised');
+      tryUnlock(uk).then(function (err) { toast(err || 'Clean PDF unlocked on this device'); });
       qp.delete('unlock');
       var q = qp.toString();
       root.history.replaceState(null, '', root.location.pathname + (q ? '?' + q : '') + root.location.hash);

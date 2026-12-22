@@ -15,11 +15,12 @@ import json
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 # ----------------------------------------------------------------------------
 # CONFIG  (the only place the production domain is set)
 # ----------------------------------------------------------------------------
-SITE_URL = "https://www.example.com"      # no trailing slash; replace before deploying
+SITE_URL = "https://abdullah-shafiq-git.github.io/lien-waiver-site"      # no trailing slash
 SITE_NAME = "US Statutory Lien Waiver Generator"
 REVIEWED = "December 2026"                  # shown as "statutory data last reviewed"
 # ----------------------------------------------------------------------------
@@ -69,6 +70,9 @@ def jsonld(obj):
 def write(path, content):
     p = ROOT / path
     p.parent.mkdir(parents=True, exist_ok=True)
+    if path.endswith(".html"):  # prefix root links with the GitHub Pages subfolder
+        base = urlsplit(SITE_URL).path
+        content = re.sub(r'(href|src)="/(?!/)', lambda m: '%s="%s/' % (m.group(1), base), content)
     p.write_text(content, encoding="utf-8")
 
 
@@ -257,8 +261,8 @@ def tool_html(state, form):
 </div></div>
 <div class="modal-bg no-print" id="unlock-modal" hidden role="dialog" aria-modal="true" aria-labelledby="um-t"><div class="modal">
   <h2 id="um-t" style="font-size:1.15rem">Enter your receipt code</h2>
-  <p style="color:var(--muted);font-size:.9rem">Paste the code from your purchase email (format <span class="mono">LW27-XXXX-XXXX-XXXX</span>). It removes the watermark on this device.</p>
-  <label for="unlock-input">Receipt code</label><input id="unlock-input" type="text" class="mono-in" autocomplete="off" spellcheck="false" placeholder="LW27-XXXX-XXXX-XXXX">
+  <p style="color:var(--muted);font-size:.9rem">Paste the license key from your Gumroad receipt. It removes the watermark on this device.</p>
+  <label for="unlock-input">Receipt code</label><input id="unlock-input" type="text" class="mono-in" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">
   <div class="err" id="unlock-err" role="alert"></div>
   <div class="row c2"><button type="button" class="btn red" id="unlock-apply">Unlock</button><button type="button" class="btn ghost" id="unlock-cancel">Cancel</button></div>
 </div></div></section>'''
