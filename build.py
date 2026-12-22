@@ -5,7 +5,7 @@ Static site builder for the US Statutory Construction Lien Waiver Generator.
     python3 build.py
 
 Reads config/states.json and writes 65 static pages, sitemap.xml, robots.txt and
-assets/states-data.js next to this file. No dependencies beyond the Python 3.8+ stdlib.
+assets/states-data.js?v=2 next to this file. No dependencies beyond the Python 3.8+ stdlib.
 """
 import re
 import datetime
@@ -584,7 +584,7 @@ def main():
     write_data_js()
     write_sitemap_robots()
     assert len(PAGES) == 65, "expected 65 pages, built %d" % len(PAGES)
-    print("Built %d pages + sitemap.xml + robots.txt + assets/states-data.js (SITE_URL=%s)" % (len(PAGES), SITE_URL))
+    print("Built %d pages + sitemap.xml + robots.txt + assets/states-data.js?v=2 (SITE_URL=%s)" % (len(PAGES), SITE_URL))
 
 
 if __name__ == "__main__":
