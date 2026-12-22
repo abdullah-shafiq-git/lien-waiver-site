@@ -1,15 +1,15 @@
 /*!
- * US Statutory Lien Waiver Generator â€” client-side engine.
+ * US Statutory Lien Waiver Generator — client-side engine.
  * Everything runs in the browser. No form data is sent anywhere.
  */
 (function (root) {
   'use strict';
 
   /* =====================================================================
-   * CONFIG â€” edit these before deploying
+   * CONFIG — edit these before deploying
    * ===================================================================== */
   // Paste your Gumroad / Paddle / Lemon Squeezy checkout link here.
-  var CHECKOUT_URL = ['https://', 'chabdullah1', '.gumroad', '.com/l/lien-waiver-unlock?wanted=true'].join('');
+  var CHECKOUT_URL = 'https://gumroad.com';
   var PRICE_LABEL = '$9';
   // Unlock keys look like LW27-XXXX-XXXX-XXXX (last character is a checksum).
   // Generate keys with:  python3 keygen.py 25     (see keygen.py; keep UNLOCK_SALT in sync)
@@ -264,7 +264,7 @@
     var p = $('btn-print'); if (p) p.textContent = on ? 'Print / Save Clean PDF' : 'Print / Save Watermarked PDF (free)';
     render();
   }
-    async function tryUnlock(key) {
+  async function tryUnlock(key) {
     var clean = String(key || '').trim();
     if (!clean) return false;
     if (validKey(clean)) {
@@ -432,11 +432,10 @@
   try {
     var qp = new URLSearchParams(root.location.search);
     var uk = qp.get('unlock');
-    (async function () {
     if (uk) {
-      if (await tryUnlock(uk)) toast('Clean PDF unlocked on this device');
+      tryUnlock(uk).then(function (ok) { if (ok) toast('Clean PDF unlocked on this device'); else toast('Unlock code not recognised'); }); if (false) toast('Clean PDF unlocked on this device');
       else toast('Unlock code not recognised');
-      qp.delete('unlock'); })();
+      qp.delete('unlock');
       var q = qp.toString();
       root.history.replaceState(null, '', root.location.pathname + (q ? '?' + q : '') + root.location.hash);
     }
@@ -445,6 +444,3 @@
   setSigMode('type');
   applyUnlock();
 })(typeof window !== 'undefined' ? window : globalThis);
-
-
-
