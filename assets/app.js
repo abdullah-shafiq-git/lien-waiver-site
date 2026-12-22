@@ -432,10 +432,7 @@
   try {
     var qp = new URLSearchParams(root.location.search);
     var uk = qp.get('unlock');
-    if (uk) {
-      tryUnlock(uk).then(function (ok) { if (ok) toast('Clean PDF unlocked on this device'); else toast('Unlock code not recognised'); }); if (false) toast('Clean PDF unlocked on this device');
-      else toast('Unlock code not recognised');
-      qp.delete('unlock');
+    if (uk) {      tryUnlock(uk).then(function (ok) { if (ok) toast('Clean PDF unlocked on this device'); else toast('Unlock code not recognised'); });      qp.delete('unlock');
       var q = qp.toString();
       root.history.replaceState(null, '', root.location.pathname + (q ? '?' + q : '') + root.location.hash);
     }
