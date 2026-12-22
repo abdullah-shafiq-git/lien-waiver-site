@@ -1,4 +1,4 @@
-﻿/*!
+/*!
  * US Statutory Lien Waiver Generator â€” client-side engine.
  * Everything runs in the browser. No form data is sent anywhere.
  */
@@ -9,7 +9,7 @@
    * CONFIG â€” edit these before deploying
    * ===================================================================== */
   // Paste your Gumroad / Paddle / Lemon Squeezy checkout link here.
-  var CHECKOUT_URL = 'https://chabdullah1.gumroad.com/l/lien-waiver-unlock?wanted=true';
+  var CHECKOUT_URL = ['https://', 'chabdullah1', '.gumroad', '.com/l/lien-waiver-unlock?wanted=true'].join('');
   var PRICE_LABEL = '$9';
   // Unlock keys look like LW27-XXXX-XXXX-XXXX (last character is a checksum).
   // Generate keys with:  python3 keygen.py 25     (see keygen.py; keep UNLOCK_SALT in sync)
