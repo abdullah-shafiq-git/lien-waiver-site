@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 Static site builder for the US Statutory Construction Lien Waiver Generator.
 
@@ -110,7 +110,7 @@ def head(title, desc, path, schemas, noindex=False):
     s.append('<meta name="twitter:title" content="%s">' % esc(title, quote=True))
     s.append('<meta name="twitter:description" content="%s">' % esc(desc, quote=True))
     s.append('<link rel="icon" href="data:image/svg+xml,%s">' % esc("%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23C8102E'/%3E%3Cpath d='M9 8h9v3h-6v5h5v3h-5v5H9z' fill='%23fff'/%3E%3C/svg%3E"))
-    s.append('<link rel="stylesheet" href="/assets/styles.css">')
+    s.append('<link rel="stylesheet" href="/lien-waiver-site/assets/styles.css">')
     for sc in schemas:
         s.append('<script type="application/ld+json">%s</script>' % jsonld(sc))
     return "\n".join(s)
@@ -119,9 +119,9 @@ def head(title, desc, path, schemas, noindex=False):
 def header_html():
     return ('<a class="skip" href="#main">Skip to content</a>'
             '<header class="site-header no-print"><div class="wrap">'
-            '<a class="brand" href="/"><b>LW27</b> Lien Waiver Generator</a>'
-            '<nav class="nav" aria-label="Main"><a href="/">Generator</a><a href="/lien-waivers/">All waivers</a>'
-            '<a href="/about/">About</a><a href="/disclaimer/">Disclaimer</a></nav></div></header>')
+            '<a class="brand" href="/lien-waiver-site/"><b>LW27</b> Lien Waiver Generator</a>'
+            '<nav class="nav" aria-label="Main"><a href="/lien-waiver-site/">Generator</a><a href="/lien-waiver-site/lien-waivers/">All waivers</a>'
+            '<a href="/lien-waiver-site/about/">About</a><a href="/lien-waiver-site/disclaimer/">Disclaimer</a></nav></div></header>')
 
 
 def footer_html():
@@ -132,12 +132,12 @@ def footer_html():
     return ('<footer class="site-footer no-print"><div class="wrap"><div class="cols">'
             '<div><h3>Lien waiver states</h3><ul>%s</ul></div><div><h3>&nbsp;</h3><ul>%s</ul></div>'
             '<div><h3>Waiver types</h3><ul>'
-            '<li><a href="/lien-waivers/#progress">Progress payment waivers</a></li>'
-            '<li><a href="/lien-waivers/#final">Final payment waivers</a></li>'
-            '<li><a href="/lien-waivers/#compare">Conditional vs unconditional</a></li>'
-            '<li><a href="/lien-waivers/">All 48 forms</a></li></ul></div>'
-            '<div><h3>Trust</h3><ul><li><a href="/about/">About</a></li><li><a href="/disclaimer/">Disclaimer</a></li>'
-            '<li><a href="/privacy/">Privacy</a></li></ul></div></div>'
+            '<li><a href="/lien-waiver-site/lien-waivers/#progress">Progress payment waivers</a></li>'
+            '<li><a href="/lien-waiver-site/lien-waivers/#final">Final payment waivers</a></li>'
+            '<li><a href="/lien-waiver-site/lien-waivers/#compare">Conditional vs unconditional</a></li>'
+            '<li><a href="/lien-waiver-site/lien-waivers/">All 48 forms</a></li></ul></div>'
+            '<div><h3>Trust</h3><ul><li><a href="/lien-waiver-site/about/">About</a></li><li><a href="/lien-waiver-site/disclaimer/">Disclaimer</a></li>'
+            '<li><a href="/lien-waiver-site/privacy/">Privacy</a></li></ul></div></div>'
             '<p class="footer-copy">&copy; <span data-current-year></span> US Statutory Lien Waiver Generator</p>'
             '<p class="fine">%s is a document-formatting tool. It is not a law firm and does not provide legal advice. '
             'Always verify statutory text against the current state code before signing. Statutory data last reviewed %s. '
@@ -149,9 +149,9 @@ YEAR_BADGE = '<span class="year-badge">Updated for <span data-current-year></spa
 
 def doc(title, desc, path, schemas, main_html, body_attrs="", scripts=True, noindex=False):
     main_html = main_html.replace("<h1>", YEAR_BADGE + "<h1>", 1)
-    tail = '<script src="/assets/app.js"></script>'
+    tail = '<script src="/lien-waiver-site/assets/app.js"></script>'
     if scripts:
-        tail = '<script src="/assets/states-data.js"></script><script src="/assets/app.js"></script>'
+        tail = '<script src="/lien-waiver-site/assets/states-data.js"></script><script src="/lien-waiver-site/assets/app.js"></script>'
     return ("<!doctype html>\n<html lang=\"en\">\n<head>\n%s\n</head>\n<body%s>\n%s\n<main id=\"main\">\n%s\n</main>\n%s\n%s\n</body>\n</html>\n" %
             (head(title, desc, path, schemas, noindex), (" " + body_attrs) if body_attrs else "", header_html(), main_html, footer_html(), tail))
 
@@ -245,7 +245,7 @@ def tool_html(state, form):
   <p style="font-size:.78rem;color:var(--muted);margin:8px 0 0">Saved only in this browser (localStorage). Nothing is uploaded.</p>
 </div>
 <div class="preview-col">
-  <div class="preview-bar no-print"><span class="status" id="lw-status">FREE PREVIEW &bull; WATERMARKED</span><a id="open-page" class="btn sm ghost" href="/{state}-{form}/">Open dedicated page &rarr;</a></div>
+  <div class="preview-bar no-print"><span class="status" id="lw-status">FREE PREVIEW &bull; WATERMARKED</span><a id="open-page" class="btn sm ghost" href="/lien-waiver-site/{state}-{form}/">Open dedicated page &rarr;</a></div>
   <article class="sheet" id="sheet" aria-label="Live waiver preview"></article>
   <div class="actions no-print">
     <button type="button" class="btn" id="btn-print">Print / Save Watermarked PDF (free)</button>
@@ -320,7 +320,7 @@ def cross_links(state, form=None):
             continue
         li.append('<li><a href="%s">%s %s</a></li>' % (form_page_path(state, f), esc(st["name"]), esc(FORM_DEFS[f]["name"])))
     li.append('<li><a href="%s"><b>%s lien waiver overview</b></a></li>' % (state_page_path(state), esc(st["name"])))
-    li.append('<li><a href="/lien-waivers/"><b>All lien waiver forms (hub)</b></a></li>')
+    li.append('<li><a href="/lien-waiver-site/lien-waivers/"><b>All lien waiver forms (hub)</b></a></li>')
     return '<nav class="xlinks no-print" aria-label="Related waivers"><div class="wrap"><h2>More %s lien waiver pages</h2><ul class="pill-links">%s</ul></div></nav>' % (esc(st["name"]), "".join(li))
 
 
@@ -444,7 +444,7 @@ def build_home():
              '<div class="card hot"><h3>Single clean PDF</h3><div class="amt">$9</div><ul><li>Everything in the free preview</li><li>Watermark removed on your device</li><li>Letter-size print layout with crisp margins and no interface chrome</li><li>Receipt code unlock, no account</li></ul>'
              '<p style="margin-top:14px"><button type="button" class="btn red" data-open-unlock>I already have a receipt code</button></p></div></div>')
     body = ('<section class="block no-print"><div class="wrap"><div class="ref"><h2>Lien waiver generator by state</h2></div><div class="grid states">%s</div>'
-            '<p style="margin-top:14px"><a href="/lien-waivers/">See the full hub of all 48 state and form pages &rarr;</a></p></div></section>'
+            '<p style="margin-top:14px"><a href="/lien-waiver-site/lien-waivers/">See the full hub of all 48 state and form pages &rarr;</a></p></div></section>'
             '<section class="block no-print"><div class="wrap">%s</div></section>'
             '<section class="block no-print"><div class="wrap"><div class="ref"><h2>Frequently asked questions</h2></div>%s</div></section>') % (cards, price, faq_html(HOME_FAQS))
     main = hero + tool_html("california", "conditional-progress") + body
@@ -479,7 +479,7 @@ def build_hub():
                '<tr><th scope="row">Typical timing</th><td>Every pay application.</td><td>Once at closeout.</td></tr></tbody></table></div>')
     main = ('<section class="hero no-print"><div class="wrap">%s<span class="badge">48 forms &middot; 12 states</span><h1>Lien Waiver Forms by State</h1>'
             '<p class="lead">Every statutory lien waiver the generator supports, organized by state and waiver type. Choose a state for rules and notary requirements, or jump straight to the exact form.</p>'
-            '<p><a class="btn red" href="/">Open the generator</a></p></div></section><section class="block"><div class="wrap">%s%s</div></section>') % (crumbs_html(items), matrix, compare)
+            '<p><a class="btn red" href="/lien-waiver-site/">Open the generator</a></p></div></section><section class="block"><div class="wrap">%s%s</div></section>') % (crumbs_html(items), matrix, compare)
     write("lien-waivers/index.html", doc(title, desc, path, schemas, main, scripts=False))
     PAGES.append(path)
     return title, desc
