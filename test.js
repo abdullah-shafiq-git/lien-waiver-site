@@ -10,7 +10,7 @@ for (const state in D.states) for (const form in D.forms) {
   n++;
 }
 assert.strictEqual(n, 48);
-for (const k of execSync('python keygen.py 20').toString().trim().split('\n')) assert(LW.isValidKey(k), k);
+for (const k of execSync('python3 keygen.py 20').toString().trim().split('\n')) assert(LW.isValidKey(k), k);
 assert(!LW.isValidKey('LW27-AAAA'));
 assert.strictEqual((fs.readFileSync('sitemap.xml','utf8').match(/<loc>/g)||[]).length, 65);
 console.log('All checks passed: 48 forms, keys, 65 URLs');

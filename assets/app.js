@@ -9,7 +9,7 @@
    * CONFIG — edit these before deploying
    * ===================================================================== */
   // Paste your Gumroad / Paddle / Lemon Squeezy checkout link here.
-  var CHECKOUT_URL = ['https://', 'chabdullah1', '.gumroad', '.com/l/lien-waiver-unlock?wanted=true'].join('');
+  var CHECKOUT_URL = 'https://your-store.gumroad.com/l/lien-waiver-pdf';
   var PRICE_LABEL = '$9';
   // Unlock keys look like LW27-XXXX-XXXX-XXXX (last character is a checksum).
   // Generate keys with:  python3 keygen.py 25     (see keygen.py; keep UNLOCK_SALT in sync)
@@ -264,52 +264,11 @@
     var p = $('btn-print'); if (p) p.textContent = on ? 'Print / Save Clean PDF' : 'Print / Save Watermarked PDF (free)';
     render();
   }
-  async function tryUnlock(key) {
-    var clean = String(key || '').trim();
-    if (!clean) {
-      window.__lwLastErr = 'Please paste your license key first.';
-      return false;
-    }
-    if (validKey(clean)) {
-      store(STORE_UNLOCK, JSON.stringify({ key: clean.toUpperCase().replace(/\s+/g, ''), ts: Date.now() }));
-      applyUnlock();
-      return true;
-    }
-    var verifyUrl = ['https://', 'api', '.gumroad', '.com/v2/licenses/verify'].join('');
-    var endpoints = [
-      verifyUrl,
-      'https://corsproxy.io?' + encodeURIComponent(verifyUrl)
-    ];
-    var lastErr = 'That license key is not valid. Check your Gumroad receipt and try again.';
-    for (var i = 0; i < endpoints.length; i++) {
-      try {
-        var body = new URLSearchParams({
-          product_id: 'LligCLC--jbli2GbMqOTZQ==',
-          license_key: clean,
-          increment_uses_count: 'true'
-        });
-        var res = await fetch(endpoints[i], {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: body.toString()
-        });
-        var data = await res.json();
-        if (data && data.success) {
-          if (data.purchase && (data.purchase.refunded || data.purchase.chargebacked)) {
-            window.__lwLastErr = 'This purchase was refunded or disputed.';
-            return false;
-          }
-          store(STORE_UNLOCK, JSON.stringify({ key: clean, ts: Date.now() }));
-          applyUnlock();
-          return true;
-        }
-        if (data && data.message) lastErr = data.message;
-      } catch (e) {
-        lastErr = 'Verification request blocked by browser/network. Try again in a moment.';
-      }
-    }
-    window.__lwLastErr = lastErr;
-    return false;
+  function tryUnlock(key) {
+    if (!isValidKey(key)) return false;
+    store(STORE_UNLOCK, JSON.stringify({ key: String(key).toUpperCase().replace(/\s+/g, ''), ts: Date.now() }));
+    applyUnlock();
+    return true;
   }
   function openModal() { var m = $('unlock-modal'); if (!m) return; m.hidden = false; var i = $('unlock-input'); if (i) { i.value = ''; i.focus(); } $('unlock-err').textContent = ''; }
   function closeModal() { var m = $('unlock-modal'); if (m) m.hidden = true; }
@@ -325,7 +284,7 @@
     var link = $('open-page');
     if (link) {
       var st = D.states[cur.state];
-      link.href = '/lien-waiver-site/' + cur.state + '-' + cur.form + '/';
+      link.href = '/' + cur.state + '-' + cur.form + '/';
       link.textContent = 'Open the dedicated ' + st.name + ' ' + D.forms[cur.form].short + ' page \u2192';
     }
   }
@@ -435,21 +394,9 @@
   if ($('btn-buy')) { $('btn-buy').href = CHECKOUT_URL; $('btn-buy').textContent = 'Unlock Clean PDF \u2014 ' + PRICE_LABEL; }
   if ($('btn-have-key')) $('btn-have-key').addEventListener('click', openModal);
   if ($('unlock-cancel')) $('unlock-cancel').addEventListener('click', closeModal);
-  if ($('unlock-apply')) $('unlock-apply').addEventListener('click', async function () {
-    var btn = $('unlock-apply');
-    var err = $('unlock-err');
-    err.textContent = '';
-    btn.disabled = true;
-    btn.textContent = 'Checking...';
-    var ok = await tryUnlock($('unlock-input').value);
-    btn.disabled = false;
-    btn.textContent = 'Unlock';
-    if (ok) {
-      closeModal();
-      toast('Clean PDF unlocked on this device');
-    } else {
-      err.textContent = window.__lwLastErr || 'That code is not valid. Check your receipt email and try again.';
-    }
+  if ($('unlock-apply')) $('unlock-apply').addEventListener('click', function () {
+    if (tryUnlock($('unlock-input').value)) { closeModal(); toast('Clean PDF unlocked on this device'); }
+    else $('unlock-err').textContent = 'That code is not valid. Check your receipt email and try again.';
   });
   if ($('unlock-input')) $('unlock-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('unlock-apply').click(); if (e.key === 'Escape') closeModal(); });
   document.querySelectorAll('[data-open-unlock]').forEach(function (b) { b.addEventListener('click', openModal); });
@@ -465,7 +412,10 @@
   try {
     var qp = new URLSearchParams(root.location.search);
     var uk = qp.get('unlock');
-    if (uk) {      tryUnlock(uk).then(function (ok) { if (ok) toast('Clean PDF unlocked on this device'); else toast('Unlock code not recognised'); });      qp.delete('unlock');
+    if (uk) {
+      if (tryUnlock(uk)) toast('Clean PDF unlocked on this device');
+      else toast('Unlock code not recognised');
+      qp.delete('unlock');
       var q = qp.toString();
       root.history.replaceState(null, '', root.location.pathname + (q ? '?' + q : '') + root.location.hash);
     }
