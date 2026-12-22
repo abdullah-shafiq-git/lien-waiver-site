@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Static site builder for the US Statutory Construction Lien Waiver Generator.
 
@@ -84,7 +84,7 @@ def words(text_html):
     import re
     t = re.sub(r"<[^>]+>", " ", text_html)
     t = html.unescape(t)
-    return len(re.findall(r"[A-Za-z0-9§$][A-Za-z0-9'’\-.,%/()§$]*", t))
+    return len(re.findall(r"[A-Za-z0-9Â§$][A-Za-z0-9'â€™\-.,%/()Â§$]*", t))
 
 
 # ----------------------------------------------------------------------------
@@ -249,7 +249,7 @@ def tool_html(state, form):
   <article class="sheet" id="sheet" aria-label="Live waiver preview"></article>
   <div class="actions no-print">
     <button type="button" class="btn" id="btn-print">Print / Save Watermarked PDF (free)</button>
-    <a class="btn red" id="btn-buy" href="#" target="_blank" rel="noopener noreferrer">Unlock Clean PDF &mdash; $9</a>
+    <a class="btn red" id="btn-buy" href="https://chabdullah1.gumroad.com/l/lien-waiver-unlock?wanted=true" target="_blank" rel="noopener noreferrer">Unlock Clean PDF &mdash; $9</a>
     <button type="button" class="btn ghost" id="btn-have-key">I have a receipt code</button>
     <p style="font-size:.78rem;color:var(--muted);margin:0">In the print dialog choose &ldquo;Save as PDF&rdquo;, paper size Letter, margins Default, and turn off headers and footers.</p>
   </div>
@@ -257,8 +257,8 @@ def tool_html(state, form):
 </div></div>
 <div class="modal-bg no-print" id="unlock-modal" hidden role="dialog" aria-modal="true" aria-labelledby="um-t"><div class="modal">
   <h2 id="um-t" style="font-size:1.15rem">Enter your receipt code</h2>
-  <p style="color:var(--muted);font-size:.9rem">Paste the code from your purchase email (format <span class="mono">LW27-XXXX-XXXX-XXXX</span>). It removes the watermark on this device.</p>
-  <label for="unlock-input">Receipt code</label><input id="unlock-input" type="text" class="mono-in" autocomplete="off" spellcheck="false" placeholder="LW27-XXXX-XXXX-XXXX">
+  <p style="color:var(--muted);font-size:.9rem">Paste the code from your purchase email (format <span class="mono">XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX</span>). It removes the watermark on this device.</p>
+  <label for="unlock-input">Receipt code</label><input id="unlock-input" type="text" class="mono-in" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">
   <div class="err" id="unlock-err" role="alert"></div>
   <div class="row c2"><button type="button" class="btn red" id="unlock-apply">Unlock</button><button type="button" class="btn ghost" id="unlock-cancel">Cancel</button></div>
 </div></div></section>'''
@@ -589,3 +589,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

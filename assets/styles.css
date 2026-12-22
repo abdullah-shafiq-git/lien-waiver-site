@@ -170,3 +170,17 @@ body.unlocked .sheet .wm{display:none}
 
 .year-badge{display:inline-block;margin:0 0 10px;padding:4px 10px;background:#16161A;border:1px solid #C8102E;color:#D4D4D8;font:12px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em}
 @media print{.year-badge{display:none!important}}
+.wm span {
+  opacity: 0.20 !important;
+  color: #b91c1c !important;
+  font-weight: 800 !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+@media print {
+  .wm {
+    display: flex !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

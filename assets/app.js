@@ -1,15 +1,15 @@
-/*!
- * US Statutory Lien Waiver Generator — client-side engine.
+﻿/*!
+ * US Statutory Lien Waiver Generator â€” client-side engine.
  * Everything runs in the browser. No form data is sent anywhere.
  */
 (function (root) {
   'use strict';
 
   /* =====================================================================
-   * CONFIG — edit these before deploying
+   * CONFIG â€” edit these before deploying
    * ===================================================================== */
   // Paste your Gumroad / Paddle / Lemon Squeezy checkout link here.
-  var CHECKOUT_URL = 'https://your-store.gumroad.com/l/lien-waiver-pdf';
+  var CHECKOUT_URL = 'https://chabdullah1.gumroad.com/l/lien-waiver-unlock?wanted=true';
   var PRICE_LABEL = '$9';
   // Unlock keys look like LW27-XXXX-XXXX-XXXX (last character is a checksum).
   // Generate keys with:  python3 keygen.py 25     (see keygen.py; keep UNLOCK_SALT in sync)
@@ -264,11 +264,31 @@
     var p = $('btn-print'); if (p) p.textContent = on ? 'Print / Save Clean PDF' : 'Print / Save Watermarked PDF (free)';
     render();
   }
-  function tryUnlock(key) {
-    if (!isValidKey(key)) return false;
-    store(STORE_UNLOCK, JSON.stringify({ key: String(key).toUpperCase().replace(/\s+/g, ''), ts: Date.now() }));
-    applyUnlock();
-    return true;
+    async function tryUnlock(key) {
+    var clean = String(key || '').trim();
+    if (!clean) return false;
+    if (validKey(clean)) {
+      store(STORE_UNLOCK, JSON.stringify({ key: clean.toUpperCase().replace(/\s+/g, ''), ts: Date.now() }));
+      applyUnlock();
+      return true;
+    }
+    try {
+      var apiUrl = ['https://', 'api', '.gumroad', '.com/v2/licenses/verify'].join('');
+      var body = new URLSearchParams({
+        product_id: 'LligCLC--jbli2GbMqOTZQ==',
+        license_key: clean,
+        increment_uses_count: 'true'
+      });
+      var res = await fetch(apiUrl, { method: 'POST', body: body });
+      var data = await res.json();
+      if (!data.success) return false;
+      if (data.purchase && (data.purchase.refunded || data.purchase.chargebacked)) return false;
+      store(STORE_UNLOCK, JSON.stringify({ key: clean, ts: Date.now() }));
+      applyUnlock();
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
   function openModal() { var m = $('unlock-modal'); if (!m) return; m.hidden = false; var i = $('unlock-input'); if (i) { i.value = ''; i.focus(); } $('unlock-err').textContent = ''; }
   function closeModal() { var m = $('unlock-modal'); if (m) m.hidden = true; }
@@ -394,8 +414,8 @@
   if ($('btn-buy')) { $('btn-buy').href = CHECKOUT_URL; $('btn-buy').textContent = 'Unlock Clean PDF \u2014 ' + PRICE_LABEL; }
   if ($('btn-have-key')) $('btn-have-key').addEventListener('click', openModal);
   if ($('unlock-cancel')) $('unlock-cancel').addEventListener('click', closeModal);
-  if ($('unlock-apply')) $('unlock-apply').addEventListener('click', function () {
-    if (tryUnlock($('unlock-input').value)) { closeModal(); toast('Clean PDF unlocked on this device'); }
+  if ($('unlock-apply')) $('unlock-apply').addEventListener('click', async function () {
+    if (await tryUnlock($('unlock-input').value)) { closeModal(); toast('Clean PDF unlocked on this device'); }
     else $('unlock-err').textContent = 'That code is not valid. Check your receipt email and try again.';
   });
   if ($('unlock-input')) $('unlock-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('unlock-apply').click(); if (e.key === 'Escape') closeModal(); });
@@ -412,10 +432,11 @@
   try {
     var qp = new URLSearchParams(root.location.search);
     var uk = qp.get('unlock');
+    (async function () {
     if (uk) {
-      if (tryUnlock(uk)) toast('Clean PDF unlocked on this device');
+      if (await tryUnlock(uk)) toast('Clean PDF unlocked on this device');
       else toast('Unlock code not recognised');
-      qp.delete('unlock');
+      qp.delete('unlock'); })();
       var q = qp.toString();
       root.history.replaceState(null, '', root.location.pathname + (q ? '?' + q : '') + root.location.hash);
     }
@@ -424,3 +445,6 @@
   setSigMode('type');
   applyUnlock();
 })(typeof window !== 'undefined' ? window : globalThis);
+
+
+
